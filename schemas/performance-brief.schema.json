@@ -1,0 +1,55 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://ai-video-production-studio/schemas/performance-brief.schema.json",
+  "title": "Performance Brief",
+  "description": "Performance-derived constraints and hypotheses attached to a creative job. Produced by Reel Doctor (pre-flight), consumed by production, closed by post-flight analysis.",
+  "type": "object",
+  "required": ["brand", "content_line", "platforms", "baseline_ref", "kpis", "hypotheses_tested"],
+  "properties": {
+    "brand": { "type": "string" },
+    "content_line": { "type": "string", "description": "Comparable cohort within the brand, e.g. lullia_ai, portfolio_experiences" },
+    "platforms": { "type": "array", "minItems": 1, "items": { "enum": ["instagram_reels", "tiktok", "youtube_shorts", "youtube", "linkedin_video", "linkedin_carousel", "instagram_carousel"] } },
+    "baseline_ref": {
+      "type": "object", "required": ["source", "read_at", "cohort", "n"],
+      "properties": {
+        "source": { "type": "string" }, "read_at": { "type": "string" },
+        "cohort": { "type": "string" }, "n": { "type": "integer", "minimum": 0 },
+        "skip_rate_3s_pct": { "type": ["number", "null"] },
+        "avg_watch_time_s": { "type": ["number", "null"] },
+        "engagement_per_1000": { "type": ["number", "null"] }
+      }
+    },
+    "kpis": {
+      "type": "object", "required": ["primary"],
+      "properties": {
+        "primary": { "type": "object", "required": ["metric", "target"], "properties": { "metric": { "type": "string" }, "target": { "type": "string" } } },
+        "secondary": { "type": "array", "items": { "type": "object", "properties": { "metric": { "type": "string" }, "target": { "type": "string" } } } }
+      }
+    },
+    "hook": {
+      "type": "object",
+      "properties": {
+        "window_s": { "type": "number", "maximum": 3 },
+        "first_frame": { "type": "string" },
+        "on_screen_text": { "type": "string", "maxLength": 60 },
+        "type": { "enum": ["contrarian", "number", "visual_paradox", "before_after", "role_question", "demonstration", "other"] }
+      }
+    },
+    "pacing": { "type": "object", "properties": { "max_beat_s": { "type": "number" }, "target_duration_s": { "type": "number" } } },
+    "cta": { "type": "object", "properties": { "type": { "enum": ["follow", "share", "save", "comment_keyword", "dm_keyword", "link"] }, "text": { "type": "string" }, "placement_s": { "type": ["number", "null"] } } },
+    "cover": { "type": "object", "properties": { "text": { "type": "string", "maxLength": 40 }, "hero": { "type": "string" } } },
+    "hypotheses_tested": {
+      "type": "array", "minItems": 1, "maxItems": 3,
+      "items": {
+        "type": "object", "required": ["id", "statement", "metric", "role"],
+        "properties": {
+          "id": { "type": "string" }, "statement": { "type": "string" }, "metric": { "type": "string" },
+          "role": { "enum": ["primary", "secondary"] },
+          "status": { "enum": ["open", "supported", "not_supported", "inconclusive"], "default": "open" }
+        }
+      }
+    },
+    "experiment_id": { "type": ["string", "null"] },
+    "review_windows_h": { "type": "array", "items": { "type": "integer" }, "default": [24, 168, 720] }
+  }
+}

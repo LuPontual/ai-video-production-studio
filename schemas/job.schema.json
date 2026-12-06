@@ -62,6 +62,7 @@
         }
       }
     },
+    "performance_brief": { "$ref": "performance-brief.schema.json", "description": "Optional. Performance-derived constraints and hypotheses (docs/specs/performance-loop.md). May also live as jobs/<id>/performance_brief.json." },
     "budget": { "type": "object", "properties": { "max_provider_cost_usd": { "type": "number", "minimum": 0, "default": 0 } } }
   }
 }
