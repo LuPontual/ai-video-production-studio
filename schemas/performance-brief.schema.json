@@ -16,7 +16,7 @@
         "cohort": { "type": "string" }, "n": { "type": "integer", "minimum": 0 },
         "skip_rate_3s_pct": { "type": ["number", "null"] },
         "avg_watch_time_s": { "type": ["number", "null"] },
-        "engagement_per_1000": { "type": ["number", "null"] }
+        "engagement_rate_pct": { "type": ["number", "null"] }
       }
     },
     "kpis": {

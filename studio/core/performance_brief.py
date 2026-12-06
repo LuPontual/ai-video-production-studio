@@ -24,7 +24,7 @@ PLATFORMS = {"instagram_reels", "tiktok", "youtube_shorts", "youtube", "linkedin
 HOOK_TYPES = {"contrarian", "number", "visual_paradox", "before_after", "role_question", "demonstration", "other"}
 CTA_TYPES = {"follow", "share", "save", "comment_keyword", "dm_keyword", "link"}
 HYP_STATUS = {"open", "supported", "not_supported", "inconclusive"}
-METRICS = ("skip_rate_3s_pct", "avg_watch_time_s", "engagement_per_1000_reached", "views", "reach")
+METRICS = ("skip_rate_3s_pct", "avg_watch_time_s", "engagement_rate_pct", "views", "reach")
 DIRECTIONAL_N = 5
 SKIP_DELTA_PP = 5.0
 
@@ -86,7 +86,7 @@ def validate_brief(b, ledger, brand=None):
             if ref["n"] != st["n"]:
                 warns.append(f"baseline_ref.n={ref['n']} but ledger has n={st['n']} (refresh the brief)")
             for field, key in (("skip_rate_3s_pct", "median_skip_rate_3s_pct"), ("avg_watch_time_s", "median_avg_watch_time_s"),
-                               ("engagement_per_1000", "median_engagement_per_1000_reached")):
+                               ("engagement_rate_pct", "median_engagement_rate_pct")):
                 v = ref.get(field)
                 if v is not None and st[key] is not None and abs(v - st[key]) > 0.05:
                     errs.append(f"baseline_ref.{field}={v} does not match ledger median {st[key]} (numbers must come from the ledger)")
@@ -145,14 +145,14 @@ def cmd_diagnose(a):
     else:
         sk, msk = m.get("skip_rate_3s_pct"), st["median_skip_rate_3s_pct"]
         wt, mwt = m.get("avg_watch_time_s"), st["median_avg_watch_time_s"]
-        en, men = m.get("engagement_per_1000_reached"), st["median_engagement_per_1000_reached"]
+        en, men = m.get("engagement_rate_pct"), st["median_engagement_rate_pct"]
         rc, mrc = m.get("reach"), st["median_reach"]
         if sk is not None and msk is not None and sk >= msk + SKIP_DELTA_PP:
             findings.append({"stage": "hook", "detail": f"skip rate 3s {sk}% vs cohort median {msk}%"})
         elif wt is not None and mwt is not None and wt < mwt:
             findings.append({"stage": "pacing_promise", "detail": f"avg watch time {wt}s vs cohort median {mwt}s"})
         if en is not None and men is not None and en < men:
-            findings.append({"stage": "payoff_utility", "detail": f"engagement/1000 {en} vs cohort median {men}"})
+            findings.append({"stage": "payoff_utility", "detail": f"engagement rate {en}% vs cohort median {men}"})
         if rc is not None and mrc is not None and rc < mrc and not findings:
             findings.append({"stage": "distribution", "detail": f"reach {rc} vs cohort median {mrc}; ratios at/above median"})
         if not findings:
