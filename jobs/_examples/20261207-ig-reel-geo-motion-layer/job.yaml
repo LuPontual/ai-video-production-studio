@@ -1,0 +1,19 @@
+id: 20261207-ig-reel-geo-motion-layer
+brand: personal-brand
+module: motion_graphics
+brief:
+  objective: "Motion layer (hook, thesis line, 3-item proof list, comment-keyword CTA) for the GEO Reel"
+  language: pt
+performance_brief: performance_brief.json      # copy of LUNA AI brief 2026-12-07-reel-geo-pergunte-ao-chatgpt
+outputs:
+  - { preset: vertical_1080, mode: preview }   # full-frame preview with footage slots
+  - { preset: overlay_prores4444, mode: overlay }  # alpha layer for compositing over real footage
+render: "python3 studio/core/motion_render.py jobs/20261207-ig-reel-geo-motion-layer --mode preview|overlay"
+rights:
+  owner: "Luciana Pontual"
+  people_consent: null       # real footage not part of this job
+  music_license: null
+status: qa_passed            # motion layer only; real footage edit pending
+approvals:
+  - { date: 2026-12-06, by: user, scope: "install Remotion + official agent skills, run render test (no paid services)" }
+budget: { max_provider_cost_usd: 0 }

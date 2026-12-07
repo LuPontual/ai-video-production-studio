@@ -1,0 +1,54 @@
+{
+  "rendered_at": "2026-12-07T00:28:56.797Z",
+  "job_id": "20261207-ig-reel-geo-motion-layer",
+  "brand": "personal-brand",
+  "composition": {
+    "id": "VerticalReel",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 1200
+  },
+  "settings": {
+    "codec": "h264",
+    "crf": 18,
+    "pixelFormat": "yuv420p",
+    "colorSpace": "bt709",
+    "x264Preset": "medium",
+    "imageFormat": "jpeg",
+    "jpegQuality": 92,
+    "concurrency": 2,
+    "mode": "preview"
+  },
+  "tools": {
+    "node": "v22.23.5",
+    "remotion": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "browser": {
+      "source": "playwright-headless-shell",
+      "executable": "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+      "version": "Google Chrome for Testing 158.0.8127.88"
+    }
+  },
+  "inputs": {
+    "props": "jobs/20261207-ig-reel-geo-motion-layer/props.preview.json",
+    "props_sha256": "d3d6d1ecc9e4bfce80aedbf2e71f919b32d2d9eac8200adca19c08cf2e51c396",
+    "brief": "jobs/_examples/20261207-ig-reel-geo-motion-layer/performance_brief.json",
+    "hypotheses": [
+      "H-GEO-01",
+      "H-GEO-02"
+    ]
+  },
+  "output": {
+    "path": "jobs/20261207-ig-reel-geo-motion-layer/renders/v002/geo-motion-layer-preview-9x16.mp4",
+    "sha256": "4d68fa67bd59b7449ce44c51fa59f991531100ca840e507f98f15233641fcba6",
+    "bytes": 852460
+  },
+  "render_seconds": 53.454,
+  "license": {
+    "product": "Remotion",
+    "tier": "Free License (individual / ≤3 people) — eligibility to be confirmed per producing entity",
+    "license_key": null
+  }
+}

@@ -1,0 +1,75 @@
+{
+  "jobId": "20261207-ig-reel-geo-motion-layer",
+  "mode": "overlay",
+  "durationS": 40,
+  "brand": {
+    "id": "personal-brand",
+    "isPlaceholder": true,
+    "colors": {
+      "background": "#0E0F12",
+      "text": "#F4F4F2",
+      "muted": "#9A9CA3",
+      "accent": "#F4F4F2"
+    },
+    "fonts": {
+      "heading": "Liberation Sans, Arial, Helvetica, sans-serif",
+      "body": "Liberation Sans, Arial, Helvetica, sans-serif"
+    },
+    "logo": null
+  },
+  "beats": [
+    {
+      "type": "hook",
+      "startS": 0,
+      "endS": 2,
+      "text": "Seu cliente já pergunta isso ao ChatGPT.",
+      "footageNote": "real footage + screen recording"
+    },
+    {
+      "type": "footage",
+      "startS": 2,
+      "endS": 8,
+      "footageNote": "screen recording: prompt 'Qual arquiteto você recomenda em Curitiba?'"
+    },
+    {
+      "type": "line",
+      "startS": 8,
+      "endS": 20,
+      "text": "Se você não aparece aqui, não é falta de qualidade. É falta de informação que a IA consiga ler.",
+      "footageNote": "Luciana on camera, real voice"
+    },
+    {
+      "type": "list",
+      "startS": 20,
+      "endS": 32,
+      "items": [
+        "Perfil completo no Google",
+        "Página de serviços com perguntas e respostas",
+        "Menções em sites confiáveis"
+      ],
+      "footageNote": "kinetic text over B-roll"
+    },
+    {
+      "type": "cta",
+      "startS": 32,
+      "endS": 40,
+      "text": "Comente GEO que eu te mando o checklist.",
+      "keyword": "GEO",
+      "footageNote": "Luciana on camera"
+    }
+  ],
+  "safeArea": {
+    "top": 0.1,
+    "bottom": 0.2,
+    "left": 0.06,
+    "right": 0.12
+  },
+  "meta": {
+    "briefRef": "jobs/20261207-ig-reel-geo-motion-layer/performance_brief.json",
+    "hypotheses": [
+      "H-GEO-01",
+      "H-GEO-02"
+    ],
+    "experimentId": null
+  }
+}

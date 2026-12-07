@@ -33,3 +33,7 @@ motion/out/
 
 # Generated (python3 studio/core/grade.py write-luts config/luts)
 config/luts/*.cube
+
+# Remotion: staged brand assets (copies of brands/<id>/logos/*) and bundler cache
+motion/public/brands/
+motion/.remotion/

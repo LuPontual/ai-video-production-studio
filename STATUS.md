@@ -19,3 +19,16 @@ Updated 2026-11-26 (autonomous work session). Branch: `claude/ai-video-productio
 
 ## Earlier work (preserved)
 C01 animatics v001/v002 (hooks A/B/C) · C02 CG film (direction rejected, kept as reference) · V4.0–V4.3 proposals.
+
+## Motion Graphics — Remotion (2026-12-06, branch `claude/remotion-integration`)
+
+| Area | State |
+|---|---|
+| Remotion 4.0.548 + React 19 + zod 4 | **Installed** in `motion/` (exact pins, `package-lock.json`) |
+| Official agent skills (14, `remotion-dev/skills`) | **Installed** for Codex (`.agents/skills`) and Claude Code (`.claude/skills` symlinks); `AGENTS.md` added |
+| `VerticalReel` 1080×1920 30 fps | **Rendered + QA pass**: GEO brief (personal-brand), 40 s, H.264 BT.709, 53 s render on 2 vCPU |
+| Overlay mode | **Verified**: ProRes 4444 alpha, composited via FFmpeg overlay |
+| Pipeline | Brief (Reel Doctor) → `build-props.mjs` → `render.mjs` (schema + brand isolation + manifest + `qa.py`) → `motion_render.py` |
+| Browser | Fallback to local chrome-headless-shell; `remotion.media` blocked (allowlist it to use Remotion's own browser) |
+| Brand tokens | **Pending** for all brands → neutral palette + visible PREVIEW badge |
+| License | Free License (≤ 3 people per producing entity); no paid services enabled |

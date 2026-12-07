@@ -1,0 +1,48 @@
+{
+  "job_hint": "20261207-ig-reel-geo-pergunte-ao-chatgpt",
+  "brand": "personal-brand",
+  "content_line": "lullia_ai",
+  "platforms": ["instagram_reels"],
+  "objective": "Generate qualified conversations with service-business owners about GEO; secondary: grow followers",
+  "audience": "Owners of Brazilian service businesses (architects, interior designers, clinics, therapists) and SME executives",
+  "baseline_ref": {
+    "source": "creative-performance-ledger/1.0 (Google Drive: Performance Intelligence/creative-performance-ledger.json)",
+    "read_at": "2026-12-06",
+    "cohort": "content_line",
+    "n": 2,
+    "skip_rate_3s_pct": 51.6,
+    "avg_watch_time_s": 13.0,
+    "engagement_rate_pct": 22.6
+  },
+  "kpis": {
+    "primary": { "metric": "skip_rate_3s_pct", "target": "< 50 at 7 days" },
+    "secondary": [
+      { "metric": "comments_with_keyword_GEO", "target": ">= 15 at 7 days" },
+      { "metric": "avg_watch_time_s", "target": ">= 13" },
+      { "metric": "engagement_rate_pct", "target": ">= 20" }
+    ]
+  },
+  "hook": {
+    "window_s": 2,
+    "first_frame": "Luciana's hand holding a phone with ChatGPT open, real footage, no logo or intro card",
+    "on_screen_text": "Seu cliente já pergunta isso ao ChatGPT.",
+    "type": "demonstration"
+  },
+  "pacing": { "max_beat_s": 3, "target_duration_s": 40 },
+  "beats": [
+    { "t": "0-2", "type": "hook", "source": "real footage + screen recording" },
+    { "t": "2-8", "type": "demonstration", "source": "screen recording: prompt 'Qual arquiteto você recomenda em Curitiba?'" },
+    { "t": "8-20", "type": "thesis", "source": "Luciana on camera, real voice", "line": "Se você não aparece aqui, não é falta de qualidade. É falta de informação que a IA consiga ler." },
+    { "t": "20-32", "type": "proof_utility", "source": "kinetic text over B-roll", "items": ["Perfil completo no Google", "Página de serviços com perguntas e respostas", "Menções em sites confiáveis"] },
+    { "t": "32-40", "type": "cta", "source": "Luciana on camera" }
+  ],
+  "cta": { "type": "comment_keyword", "text": "Comente GEO que eu te mando o checklist.", "placement_s": 32 },
+  "cover": { "text": "O ChatGPT recomenda você?", "hero": "Luciana with phone, high contrast, readable at 25% size" },
+  "hypotheses_tested": [
+    { "id": "H-GEO-01", "statement": "A demonstration hook (real phone + ChatGPT on screen) lowers 3s skip below the lullia_ai median of 51.6%", "metric": "skip_rate_3s_pct", "role": "primary", "status": "open" },
+    { "id": "H-GEO-02", "statement": "A comment-keyword CTA produces measurable qualified DMs", "metric": "comments_with_keyword_GEO", "role": "secondary", "status": "open" }
+  ],
+  "experiment_id": null,
+  "review_windows_h": [24, 168, 720],
+  "_source": "LUNA AI project doc claude/briefs/2026-12-07-reel-geo-pergunte-ao-chatgpt.json (copy of the production-relevant fields)"
+}

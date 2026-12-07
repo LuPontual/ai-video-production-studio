@@ -44,7 +44,7 @@ Modules, in priority order:
 | # | Module | Engine | Status |
 |---|--------|--------|--------|
 | 1 | **Smart Editing** — cut, silence removal, reframe, subtitles, loudness, export | FFmpeg + Faster-Whisper (Python) | Prototype first |
-| 2 | **Motion Graphics** — kinetic type, titles, lower thirds, branded templates | Remotion (primary) / HyperFrames (candidate) behind a `MotionRenderer` adapter | Second |
+| 2 | **Motion Graphics** — kinetic type, titles, lower thirds, branded templates | Remotion 4.0.548 (primary, integrated) / HyperFrames (candidate) behind a `MotionRenderer` adapter | **Integrated** (`VerticalReel`, render + QA verified 2026-12-06) |
 | 3 | **Ambient Video** — seamless loops, long-form render, audio beds | FFmpeg (stream-copy concat, crossfade loops) | Later |
 | 4 | **AI Animation** — original characters, episodic scenes | External generative providers / WanGP on a GPU host | Research; needs GPU or paid API |
 
@@ -55,7 +55,8 @@ The "agents" in the master instructions (Creative Strategy, Script, Storyboard, 
 - **Orchestration / core:** Python 3.13, `uv` for environments, Pydantic models for job specs, Typer CLI (`studio …`).
 - **Media engine:** FFmpeg/FFprobe 6.1 (system). All edits go through a single `ffmpeg` wrapper that logs the exact command.
 - **Transcription:** Faster-Whisper (CTranslate2, CPU `int8` in this environment). Subtitles as SRT + ASS (burn-in via libass).
-- **Motion graphics:** Remotion 4.x in `motion/` (Node 22). HyperFrames (Apache-2.0, pre-1.0) evaluated in a spike; both behind one adapter.
+- **Motion graphics:** Remotion 4.0.548 in `motion/` (Node 22), entry `studio/core/motion_render.py` → `motion/scripts/render.mjs`. HyperFrames (Apache-2.0, pre-1.0) still a spike candidate; both behind one adapter.
+- **Agent skills:** official `remotion-dev/skills` in `.agents/skills/` (Codex) symlinked to `.claude/skills/` (Claude Code), pinned in `skills-lock.json`. `AGENTS.md` points Codex to this file. Repo rules override skill defaults.
 - **Acquisition:** yt-dlp only for content the user owns or is authorized to use.
 - **Generative AI:** disabled by default. Providers are declared in `config/providers.yaml` with `enabled: false` and a cost estimate; enabling requires approval.
 
@@ -72,7 +73,9 @@ config/                    export presets, provider registry, QA thresholds
 schemas/                   JSON Schema for job specs
 brands/<brand_id>/         brand.yaml + local asset folders (binaries git-ignored)
 studio/                    Python package (core + modules)       — Phase 3+
-motion/                    Remotion project (Node)               — Phase 6
+motion/                    Remotion project (Node) — integrated; see motion/README.md
+.agents/skills/            official Remotion agent skills (Codex); .claude/skills/ symlinks (Claude Code)
+AGENTS.md                  Codex entry point → defers to this file
 jobs/<job_id>/             job.yaml, logs, renders, qa report   — git-ignored except examples
 media/                     local source media cache              — git-ignored
 ```
@@ -107,6 +110,7 @@ Stages are idempotent and checkpointed: a stage is skipped if its output hash ma
 - Network: session environment "LULLIA Video Studio" (personal) allows PyPI/npm + Hugging Face hosts (huggingface.co, cdn-lfs*, us.aws.cdn.hf.co, cas-*.xethub.hf.co). youtube.com, provider APIs, weave.figma.com and most websites are blocked.
 - Generative video/image: only via the Figma Weave connector (Veo 3.1, Runway Gen-4/4.5, Kling). **The workspace is on the free Weave plan, whose MCP run allowance is exhausted**; every run needs a paid plan and per-run cost approval. Verified quotes: Gen-4 Image 10 cr; Veo 3.1 Standard 1080p 6 s 240 cr; Fast 90 cr; Standard 4K 720 cr.
 - Runway Gen-4 Image prompts must stay ≤ 1,000 characters (validated in `production/build.py`).
+- Remotion (installed with approval 2026-12-06): npm packages pinned in `motion/`. `remotion.media` (bundled browser download) is **not** on the allowlist → renders use the local Playwright `chrome-headless-shell` (Chrome 158). H.264 renders must use `colorSpace: bt709` (otherwise yuvj420p fails QA).
 
 ## 10. Working rules
 

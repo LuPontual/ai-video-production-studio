@@ -1,0 +1,30 @@
+{
+  "name": "@studio/motion",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Motion Graphics engine (Module 2) — Remotion compositions for the AI Video Production Studio",
+  "type": "module",
+  "license": "UNLICENSED",
+  "engines": {
+    "node": ">=22"
+  },
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "typecheck": "tsc --noEmit",
+    "render": "node scripts/render.mjs",
+    "render:test": "node scripts/render.mjs --props fixtures/test-vertical-reel.props.json --out out/test/vertical-reel-test.mp4"
+  },
+  "dependencies": {
+    "@remotion/bundler": "4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "remotion": "4.0.548",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/react": "19.3.3",
+    "typescript": "7.0.2"
+  }
+}
