@@ -58,6 +58,11 @@ The "agents" in the master instructions (Creative Strategy, Script, Storyboard, 
 - **Motion graphics:** Remotion 4.0.548 in `motion/` (Node 22), entry `studio/core/motion_render.py` → `motion/scripts/render.mjs`. HyperFrames (Apache-2.0, pre-1.0) still a spike candidate; both behind one adapter.
 - **Agent skills:** official `remotion-dev/skills` in `.agents/skills/` (Codex) symlinked to `.claude/skills/` (Claude Code), pinned in `skills-lock.json`. `AGENTS.md` points Codex to this file. Repo rules override skill defaults.
 - **Acquisition:** yt-dlp only for content the user owns or is authorized to use.
+- **Visual Intelligence Library** (`docs/visual-intelligence/`, `studio/visual/`, `visual-library/`): official-doc registry,
+  universal standards, model adapters (GPT Image, Gemini Nano Banana, Runway Gen-4 Image; Claude vision for review),
+  brand-isolated prompt catalog, native/4K verification and the visual QA gate. Mandatory for every still or generated plate:
+  brief → `adapters plan` → approval → generate → `verify_resolution` + `visual_qa` → creative review. Vendor facts only from
+  `sources.yaml`; re-verify sources older than 30 days before a paid run. "4K" means native 4K. See ADR-006.
 - **Generative AI:** disabled by default. Providers are declared in `config/providers.yaml` with `enabled: false` and a cost estimate; enabling requires approval.
 
 Licensing reminders:
@@ -76,6 +81,8 @@ studio/                    Python package (core + modules)       — Phase 3+
 motion/                    Remotion project (Node) — integrated; see motion/README.md
 .agents/skills/            official Remotion agent skills (Codex); .claude/skills/ symlinks (Claude Code)
 AGENTS.md                  Codex entry point → defers to this file
+GEMINI.md                  Gemini CLI entry point → AGENTS.md / this file
+visual-library/            prompt & reference catalog (YAML) + generated INDEX.md / catalog.json
 jobs/<job_id>/             job.yaml, logs, renders, qa report   — git-ignored except examples
 media/                     local source media cache              — git-ignored
 ```

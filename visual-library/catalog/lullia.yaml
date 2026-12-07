@@ -1,0 +1,17 @@
+# LULLIA visual entries. Full shot prompts stay where they were authored (single source of truth); this catalog indexes them.
+entries:
+  - id: lullia-c03-keyframes
+    title: "C03 'O futuro não espera' — 21 photoreal keyframes + 23 reference assets"
+    brand: lullia
+    use_case: keyframe
+    status: validated_offline
+    models: [runway_gen4_image]
+    tags: [cinematic, boardroom, corporate, characters, helena, augusto, 16x9, 9x16-safe]
+    source: "Authored in the C03 production package (indexed, not copied)."
+    source_paths:
+      - brands/lullia/campaigns/c03-o-futuro-nao-espera/production/prompts/shot_*.json
+      - brands/lullia/campaigns/c03-o-futuro-nao-espera/production/prompts/reference_assets.json
+      - brands/lullia/campaigns/c03-o-futuro-nao-espera/production/BIBLE.md
+    notes: "Every keyframe prompt <= 951 chars (Gen-4 Image limit 1,000), validated by production/build.py. gen4_image max edge 2112 px → no native 4K; 4K master would be an upscale."
+    qa_profile: still_universal
+    known_failures: []

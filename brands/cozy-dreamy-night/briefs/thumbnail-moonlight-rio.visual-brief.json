@@ -1,0 +1,22 @@
+{
+  "id": "cozy-thumb-moonlight-rio-plate",
+  "brand": "cozy-dreamy-night",
+  "use_case": "thumbnail",
+  "catalog_entry": "cozy-thumbnail-moonlight-v1",
+  "output": {"aspect_ratio": "16:9", "target_px": [3840, 2160], "native_required": true, "format": "png"},
+  "subject": "First-person view from a luxury double bed toward a column-free panoramic window overlooking Guanabara Bay at night, Sugarloaf Mountain silhouetted under a full moon",
+  "setting": "Double-height suite, hardwood floor, neutral high-quality linen bedding with a chunky knit throw at the foot of the bed, built-in side gas fireplace with soft flames",
+  "composition": "Window centered and occupying the upper two thirds; calm empty band in the middle third reserved for title type added later; bed foot in the lower edge",
+  "lighting": "Indirect warm amber light from design lamps and the fireplace inside; cool moonlight outside; realistic exposure balance through the glass",
+  "camera": "Eye level from the bed, 24 mm lens, deep focus, tripod-level horizon",
+  "style": "Photorealistic luxury hotel photography, calm, premium, natural colors",
+  "palette": ["deep night blue", "warm amber", "champagne gold #E5C598 accents"],
+  "text_in_image": [],
+  "constraints": {
+    "avoid": ["artificial stars", "glitter or particles", "ocean surf or large waves", "people", "boats", "text", "logos", "watermarks", "purple sky", "oversaturation"],
+    "no_logos_generated": true,
+    "no_real_people_likeness": true
+  },
+  "qa_profile": "cozy_thumbnail_16x9",
+  "notes": "Background plate only. Title 'MOONLIGHT IN RIO', footer bar and the official logo are composited afterwards (Canva/Remotion) from official files."
+}

@@ -15,3 +15,8 @@ Motion graphics (Remotion):
   or `node motion/scripts/render.mjs`, not ad-hoc `npx remotion render`, so QA, manifest and brand checks run.
 - Official Remotion skills: `.agents/skills/` (Codex) ↔ `.claude/skills/` (Claude Code symlinks); pinned in `skills-lock.json`.
 - Performance loop: briefs follow `schemas/performance-brief.schema.json`; validate with `studio/core/performance_brief.py validate`.
+
+Visual Intelligence Library (stills, generated plates, 4K verification):
+- Overview `docs/visual-intelligence/README.md`; workflow skill `.agents/skills/visual-intelligence/SKILL.md`.
+- Every image starts as a brief (`schemas/visual-brief.schema.json`), is planned with `python3 -m studio.visual.adapters plan`,
+  and passes `studio.visual.verify_resolution` + `studio.visual.visual_qa` before delivery. Upscales are never labelled 4K.

@@ -1,0 +1,122 @@
+# Official documentation registry — Visual Intelligence Library.
+# Every fact used by config/visual/models.yaml must trace to an entry here.
+# status: verified = read on the official page on retrieved_at; conflicting = official page contradicts itself;
+#         not_found = searched on the official page, value not published there; superseded = no longer valid.
+# Re-verify any entry older than 30 days before a paid run (scripts: python3 -m studio.visual.adapters stale).
+version: 1
+sources:
+  - id: openai-image-generation-guide
+    vendor: OpenAI
+    url: https://developers.openai.com/api/docs/guides/image-generation
+    retrieved_at: 2026-12-07
+    status: conflicting
+    facts:
+      - "Image API (generations/edits) for single-prompt images; Responses API image_generation tool for multi-turn editing."
+      - "Custom sizes: width and height multiples of 16; aspect ratio between 1:3 and 3:1; neither edge > 3840 px; total pixels 655,360..8,294,400."
+      - "For GPT-Image-2.5, resolutions above 2560x1440 are labelled experimental."
+      - "Quality: low|medium|high|xhigh|max|auto for 2.5/2.6 Sunburst and Flare; gpt-image-2 stops at high."
+      - "Output formats PNG (default), JPEG, WebP; output_compression 0-100 for JPEG/WebP; background transparent needs PNG/WebP."
+      - "gpt-image-2: input_fidelity must be omitted (inputs always processed at high fidelity)."
+      - "moderation: auto (default) | low; blocked requests return moderation_blocked."
+      - "partial_images 0-3 for streaming; n for multiple images."
+      - "Masks are prompt-guided and may not follow mask shape exactly; input images capped at 16,777,216 px."
+      - "Limitations: latency up to ~2 min, imprecise text placement, weak recurring-character/brand consistency, weak layout precision."
+      - "API Organization Verification may be required before using GPT Image models."
+      - "gpt-image-1 shuts down on 2026-10-23 (already past on 2026-12-07)."
+    conflicts:
+      - "Prose names GPT-Image-2.6 (Sunburst/Flare) as recommended; code samples use gpt-image-2.5-sunburst / gpt-image-2.5-flare. Confirm the exact model ID with GET /v1/models before the first paid call."
+  - id: openai-images-api-reference
+    vendor: OpenAI
+    url: https://developers.openai.com/api/reference/resources/images
+    retrieved_at: 2026-12-07
+    status: verified
+    facts:
+      - "Standard sizes 1024x1024, 1536x1024, 1024x1536 and auto; legacy DALL-E sizes deprecated."
+      - "Response image object: b64_json, revised_prompt, url."
+  - id: openai-pricing-gpt-image
+    vendor: OpenAI
+    url: https://developers.openai.com/api/docs/guides/image-generation
+    retrieved_at: 2026-12-07
+    status: verified
+    facts:
+      - "GPT-Image-2.5: $8/M image input tokens, $30/M image output tokens, $5/M text input tokens."
+      - "GPT-Image-2.6: $30/M image output tokens. Per-size token counts only via the interactive calculator (not published as a table)."
+  - id: gemini-image-generation-guide
+    vendor: Google
+    url: https://ai.google.dev/gemini-api/docs/image-generation
+    retrieved_at: 2026-12-07
+    page_copy_date: 2026-10-07
+    status: verified
+    facts:
+      - "Models: Nano Banana 2.1 (gemini-nano-banana-2.1, recommended for new projects; 1K/2K/4K); Nano Banana 2 (gemini-3.1-flash-image; 0.5K/1K/2K/4K); Nano Banana 2 Lite (gemini-3.1-flash-lite-image; 1K only per partner docs); Nano Banana Pro (gemini-3-pro-image; 1K/2K/4K, best for text, brand consistency); Nano Banana (gemini-2.5-flash-image; legacy, 1K)."
+      - "image size values must use uppercase K ('1K','2K','4K'); lowercase is rejected. Gemini 3 image models default to 1K."
+      - "Up to 14 reference images. 2.1 / 3.1 Flash: up to 10 objects + 4 characters. Pro: up to 6 objects + 5 characters + 3 style references."
+      - "All generated images carry a SynthID watermark."
+      - "Gemini 3 image models always think (not disableable); thinking tokens billed; up to two interim thought images."
+      - "Search grounding via google_search tool; image_search only on 2.1 and 3.1 Flash; search_suggestions must be displayed."
+      - "Interactions API uses response_format {type: image, aspect_ratio, image_size}; REST header Api-Revision: 2026-05-20; multi-turn via previous_interaction_id."
+      - "Edit prompting: state explicitly what must stay unchanged; describe facial/logo details to preserve."
+    not_found:
+      - "Exact output pixel dimensions per aspect ratio and size are not published on the page; verify on the returned file (studio.visual.verify_resolution)."
+  - id: vertex-gemini-3-pro-image
+    vendor: Google Cloud
+    url: https://docs.cloud.google.com/vertex-ai/generative-ai/docs/models/gemini/3-pro-image
+    retrieved_at: 2026-12-07
+    status: verified
+    facts:
+      - "Aspect ratios: 1:1, 3:2, 2:3, 3:4, 1:4, 4:1, 4:3, 4:5, 5:4, 1:8, 8:1, 9:16, 16:9, 21:9, 9:21."
+      - "Resolutions 1K (~1 MP, 1,120 output tokens), 2K (~4 MP, 1,120 tokens), 4K (~16 MP, 2,000 tokens); 4K is Preview on the GA endpoint."
+      - "Input image cost: 560 tokens per image. MIME: png, jpeg, webp, heic, heif."
+  - id: gemini-3-1-flash-image-model-card
+    vendor: Google
+    url: https://ai.google.dev/gemini-api/docs/models/gemini-3.1-flash-image
+    retrieved_at: 2026-12-07
+    status: verified
+    facts:
+      - "Adds 0.5K, 2K, 4K (default 1K); adds 1:4, 4:1, 1:8, 8:1; image search grounding; Batch API supported."
+  - id: gemini-imagen-status
+    vendor: Google
+    url: https://ai.google.dev/gemini-api/docs/imagen
+    retrieved_at: 2026-12-07
+    status: superseded
+    facts:
+      - "Imagen models are shut down in the Gemini API. Migrate to Nano Banana (generate_content instead of generate_images)."
+      - "Historical (do not use): Imagen 4 supported imageSize 1K/2K (Standard, Ultra), aspect 1:1/3:4/4:3/9:16/16:9, English-only prompts, text <= 25 chars recommended."
+  - id: anthropic-vision
+    vendor: Anthropic
+    url: https://platform.claude.com/docs/en/build-with-claude/vision
+    retrieved_at: 2026-12-07
+    status: verified
+    facts:
+      - "Claude reads images; it does not generate raster images. Role in this library: art direction, prompt engineering, QA review."
+      - "Max 8000x8000 px per image; with > 20 images per request keep each <= 3000 px."
+      - "High-resolution tier (Claude 4.7+): long edge up to 2,576 px, up to 4,784 visual tokens. Standard tier: 1,568 px / 1,568 tokens. Larger images are downscaled."
+      - "Visual tokens = ceil(w/28) * ceil(h/28)."
+      - "Max 10 MB per image (base64) on the Claude API; JPEG, PNG, GIF (first frame), WebP."
+      - "Claude cannot reliably tell whether an image is AI-generated; spatial and counting outputs are approximate; images first, then text, works best."
+    implication: "Claude cannot judge 4K detail from a full 4K frame (it is downscaled to <= 2,576 px). Pixel-level checks are done by code; Claude reviews 100% crops (studio.visual.verify_resolution --crops)."
+  - id: runway-api-guide
+    vendor: Runway
+    url: https://docs.dev.runwayml.com/guides/using-the-api/
+    retrieved_at: 2026-12-07
+    status: verified
+    facts:
+      - "POST /v1/text_to_image with model gen4_image, ratio, promptText, referenceImages [{uri, tag}] referenced in the prompt as @tag."
+      - "Header X-Runway-Version: 2024-11-06. Async task: poll task ID (SDK waitForTaskOutput)."
+    not_found: ["Credit cost per image and output URL expiry are not on this page."]
+  - id: runway-sdk-text-to-image
+    vendor: Runway
+    url: https://raw.githubusercontent.com/runwayml/sdk-python/main/src/runwayml/resources/text_to_image.py
+    retrieved_at: 2026-12-07
+    status: verified
+    facts:
+      - "gen4_image ratio enum includes 1920:1080, 1080:1920, 1280:720, 720:1280, 720:720, 960:720, 720:960, 1680:720, 1808:768, 2112:912 (plus others in the SDK); reference_images 1..3."
+    implication: "No native 4K from gen4_image (max edge 2112 px). Any 4K deliverable from it is an upscale and must be labelled as such."
+  - id: internal-weave-quotes
+    vendor: Figma Weave (connector)
+    url: repo:CLAUDE.md#9
+    retrieved_at: 2026-11-26
+    status: verified
+    facts:
+      - "Gen-4 Image 10 credits; Veo 3.1 Standard 1080p 6 s 240 cr; Fast 90 cr; Standard 4K 720 cr. Workspace on free plan, MCP run allowance exhausted."
+      - "Runway Gen-4 Image prompts must stay <= 1,000 characters (validated in production/build.py)."

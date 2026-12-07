@@ -1,0 +1,65 @@
+# Universal, brand-neutral prompt patterns. Placeholders in {braces} are filled from a visual brief.
+# status: approved (validated on real output + Luciana approval) | validated_offline (structure + QA tooling tested, no paid render) | draft
+entries:
+  - id: universal-photoreal-keyframe
+    title: Photoreal cinematic keyframe (film still)
+    brand: universal
+    use_case: keyframe
+    status: validated_offline
+    models: [openai_gpt_image, gemini_nano_banana, runway_gen4_image]
+    tags: [photoreal, cinematic, keyframe, people, interior]
+    source: "Derived from LULLIA C03 production prompts (brands/lullia/campaigns/c03-o-futuro-nao-espera/production/prompts) + Gemini photoreal template (shot type, subject, setting, lighting, camera angle, lens)."
+    template: >-
+      Photorealistic cinematic film still. {camera}. {subject}. Setting: {setting}. Light: {lighting}, motivated by a
+      visible source, real shadow falloff. Composition: {composition}. Real material texture, subtle film grain.
+      No text, logos or watermarks.
+    avoid: [plastic skin, airbrushed, extra fingers, deformed hands, warped architecture, oversaturation, HDR halo, stock-photo smile, text, logo, watermark]
+    qa_profile: still_universal
+    known_failures: ["Hands and eyeglasses deform at 100% crop", "Generic 'AI look' when lighting is unmotivated"]
+
+  - id: universal-edit-preserve
+    title: Targeted edit that preserves everything else
+    brand: universal
+    use_case: edit
+    status: validated_offline
+    models: [openai_gpt_image, gemini_nano_banana]
+    tags: [edit, correction, preserve, inpainting]
+    source: "Gemini guide: state what must stay unchanged; OpenAI guide: masks are prompt-guided, not pixel-exact. Pattern proven in Cozy Dream Nights correction prompts (Drive manual)."
+    template: >-
+      This is a targeted correction, not a new image. Change only: {change}. Keep unchanged: {preserve}.
+      Same framing, perspective, lighting, palette and materials as the provided image.
+    avoid: [new objects, reframing, perspective change, color shift, text, logos]
+    qa_profile: still_universal
+    known_failures: ["OpenAI mask edits may spill outside the mask (documented)", "Repeated edit passes degrade detail — always edit from the original"]
+
+  - id: universal-text-in-image
+    title: Exact text rendering (titles, thumbnails)
+    brand: universal
+    use_case: thumbnail
+    status: draft
+    models: [gemini_nano_banana, openai_gpt_image]
+    preferred_model_variant: gemini-3-pro-image
+    tags: [text, typography, thumbnail, title]
+    source: "Gemini guide positions gemini-3-pro-image for text rendering; OpenAI guide lists imprecise text placement as a limitation."
+    template: >-
+      {subject}. Render exactly this text, spelled as written, and no other text: {text}. Typography: {typography}.
+      Placement: {placement}. High contrast against the background.
+    avoid: [misspelling, extra words, fake letters, distorted glyphs]
+    production_rule: "Prefer generating the image WITHOUT text and setting type in Canva/Remotion with licensed brand fonts; use model text only when the type must interact with the scene."
+    qa_profile: still_universal
+    known_failures: ["Spelling drift on long strings", "Invented secondary text"]
+
+  - id: universal-brand-safe-reference
+    title: Reference-driven consistency (character / object / style)
+    brand: universal
+    use_case: reference_asset
+    status: draft
+    models: [gemini_nano_banana, runway_gen4_image]
+    tags: [consistency, reference, character, multi-image]
+    source: "Gemini: up to 14 references (Pro: 6 objects, 5 characters, 3 style). Runway gen4_image: 1–3 references addressed as @tag."
+    template: >-
+      Use {ref_tags} as the identity/style reference. {subject}. Keep face, proportions, wardrobe and materials
+      identical to the reference. {setting}. {lighting}.
+    avoid: [identity drift, changed wardrobe, changed proportions]
+    rules: ["Never use a real person's likeness without written consent (CLAUDE.md §6)", "Never pass an official logo as a style reference to be redrawn"]
+    qa_profile: still_universal

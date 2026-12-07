@@ -42,3 +42,16 @@ C01 animatics v001/v002 (hooks A/B/C) · C02 CG film (direction rejected, kept a
 | C — brand motion 9:16 (`LulliaBrandMotion`) | Rendered, QA pass |
 | D — Cozy night loop 30 s (`CozyNightLoop`) | Rendered, QA pass (−19 LUFS), loop periodicity min PSNR 54 dB, seams indistinguishable; 10-min stream-copy extension in 0.5 s. Plate is a low-res preview frame — master image pending |
 | E — cross-platform | Same master rendered 16:9 / 9:16 / 1:1, QA pass |
+
+## Visual Intelligence Library (2026-12-07, branch `claude/visual-intelligence-library`)
+
+| Area | State |
+|---|---|
+| Official docs registry | **Built**: 11 sources (OpenAI, Google Gemini/Vertex/Imagen, Anthropic, Runway) with dates and status; OpenAI 2.5 vs 2.6 model-ID conflict recorded |
+| Model adapters (dry run) | **Built + tested**: GPT Image, Gemini Nano Banana, Runway Gen-4 Image; Claude vision as reviewer |
+| Prompt catalog | **9 entries** (4 universal, 4 Cozy approved from the brand manual, 1 LULLIA index); brand-scoped search |
+| Native / 4K verification | **Built + calibrated**: native 4K vs upscales from 1080p/720p correctly separated, source size estimated |
+| Visual QA gate | **Built**: still + Cozy ambient-loop profiles; 8/8 Cozy failure-mode fixtures classified correctly |
+| Interop | Skill for Codex + Claude Code, `GEMINI.md`, portable instructions for ChatGPT/Gemini apps |
+| Real Cozy asset validation | **Blocked**: Drive videos cannot be pulled into this container (allowlist); needs the file attached or a local run |
+| Paid generation | **Not run** (no approval requested yet) |

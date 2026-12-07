@@ -1,0 +1,23 @@
+# Cozy Dream Nights — visual profile used by studio/visual (palette checks, prompt defaults).
+# Every value below is quoted from the brand's own production manual (Google Drive doc
+# "MANUAL VÍDEOS YOUTUBE COZYDREAM", id 1b2GGTkaBZ7r4QOHanOf20KWkmEG4-8FfX9kOIstdHaM, read 2026-12-07).
+# Values the manual does not give stay null. brand.yaml remains the identity file; fonts/logos still pending there.
+brand: cozy-dreamy-night
+display_name_in_manual: "Cozy Dream Nights"   # brand.yaml says "COZY DREAMY NIGHT" — naming to be confirmed by Luciana
+palette:
+  primary_text: { hex: "#E5C598", name: "soft metallic gold / champagne", source: manual }
+  ambient_lighting: { hex: null, name: "warm amber", source: manual }
+  background: { hex: null, name: "deep night blue / full-moon night", source: manual }
+typography:
+  titles: { style: "elegant high-luxury serif, uppercase", family: null }
+  footer: { style: "clean spaced sans-serif, uppercase with middle dots", family: null }
+delivery:
+  loop_clip: { aspect: "16:9", preferred_px: [1920, 1080], min_px: [1280, 720], duration_s: [8, 10], fps: [24, 30], audio: none }
+  longform_example: "3 h 33 min YouTube ambience built from the master loop"
+  thumbnail: { aspect: "16:9", master_px: [3840, 2160], youtube_min_px: [1280, 720] }
+non_negotiables:
+  - locked camera, living-photograph motion only
+  - seamless loop; if an element cannot loop, keep it still
+  - no artificial stars, glitter or particles; moon fixed
+  - no text, titles, logos or watermarks inside generated plates
+  - no generated music or speech (soundtrack added in post)

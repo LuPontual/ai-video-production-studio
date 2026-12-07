@@ -1,0 +1,101 @@
+{
+  "brief": "cozy-thumb-moonlight-rio-plate",
+  "brand": "cozy-dreamy-night",
+  "brief_valid": true,
+  "plans": [
+    {
+      "model": "openai_gpt_image",
+      "variant": null,
+      "status": "ready_dry_run",
+      "native_px": [
+        3840,
+        2160
+      ],
+      "native_px_exact": true,
+      "target_px": [
+        3840,
+        2160
+      ],
+      "upscale_needed": false,
+      "errors": [],
+      "warnings": [
+        "3840x2160 is above 2560x1440: experimental on GPT-Image-2.5 (verify on 2.6)",
+        "model id unresolved in official docs (2.5 vs 2.6 naming) — confirm before first paid call"
+      ],
+      "prompt_chars": 1107,
+      "request": {
+        "endpoint": "POST https://api.openai.com/v1/images/generations",
+        "model": "<confirm via GET /v1/models>",
+        "prompt": "Subject: First-person view from a luxury double bed toward a column-free panoramic window overlooking Guanabara Bay at night, Sugarloaf Mountain silhouetted under a full moon\nSetting: Double-height suite, hardwood floor, neutral high-quality linen bedding with a chunky knit throw at the foot of the bed, built-in side gas fireplace with soft flames\nComposition: Window centered and occupying the upper two thirds; calm empty band in the middle third reserved for title type added later; bed foot in the lower edge\nLighting: Indirect warm amber light from design lamps and the fireplace inside; cool moonlight outside; realistic exposure balance through the glass\nCamera: Eye level from the bed, 24 mm lens, deep focus, tripod-level horizon\nStyle: Photorealistic luxury hotel photography, calm, premium, natural colors\nPalette: deep night blue, warm amber, champagne gold #E5C598 accents\nNo text, letters, numbers, logos or watermarks anywhere in the image.\nDo not include: artificial stars; glitter or particles; ocean surf or large waves; people; boats; text; logos; watermarks; purple sky; oversaturation",
+        "size": "3840x2160",
+        "quality": "high",
+        "output_format": "png",
+        "n": 1
+      },
+      "execution": "disabled — paid call needs approval (CLAUDE.md §2)"
+    },
+    {
+      "model": "gemini_nano_banana",
+      "variant": "gemini-nano-banana-2.1",
+      "status": "ready_dry_run",
+      "native_px": [
+        5333,
+        3000
+      ],
+      "native_px_exact": false,
+      "target_px": [
+        3840,
+        2160
+      ],
+      "upscale_needed": false,
+      "errors": [],
+      "warnings": [
+        "Gemini does not publish exact pixel dimensions: verify the returned file with verify_resolution"
+      ],
+      "prompt_chars": 1107,
+      "request": {
+        "model": "gemini-nano-banana-2.1",
+        "input": "Subject: First-person view from a luxury double bed toward a column-free panoramic window overlooking Guanabara Bay at night, Sugarloaf Mountain silhouetted under a full moon\nSetting: Double-height suite, hardwood floor, neutral high-quality linen bedding with a chunky knit throw at the foot of the bed, built-in side gas fireplace with soft flames\nComposition: Window centered and occupying the upper two thirds; calm empty band in the middle third reserved for title type added later; bed foot in the lower edge\nLighting: Indirect warm amber light from design lamps and the fireplace inside; cool moonlight outside; realistic exposure balance through the glass\nCamera: Eye level from the bed, 24 mm lens, deep focus, tripod-level horizon\nStyle: Photorealistic luxury hotel photography, calm, premium, natural colors\nPalette: deep night blue, warm amber, champagne gold #E5C598 accents\nNo text, letters, numbers, logos or watermarks anywhere in the image.\nDo not include: artificial stars; glitter or particles; ocean surf or large waves; people; boats; text; logos; watermarks; purple sky; oversaturation",
+        "response_format": {
+          "type": "image",
+          "aspect_ratio": "16:9",
+          "image_size": "4K"
+        }
+      },
+      "execution": "disabled — paid call needs approval (CLAUDE.md §2)"
+    },
+    {
+      "model": "runway_gen4_image",
+      "variant": null,
+      "status": "blocked",
+      "native_px": [
+        1920,
+        1080
+      ],
+      "native_px_exact": true,
+      "target_px": [
+        3840,
+        2160
+      ],
+      "upscale_needed": true,
+      "errors": [
+        "native 1920x1080 < target 3840x2160 and native_required=true"
+      ],
+      "warnings": [],
+      "prompt_chars": 970,
+      "request": {
+        "endpoint": "POST https://api.dev.runwayml.com/v1/text_to_image (X-Runway-Version 2024-11-06)",
+        "model": "gen4_image",
+        "ratio": "1920:1080",
+        "promptText": "First-person view from a luxury double bed toward a column-free panoramic window overlooking Guanabara Bay at night, Sugarloaf Mountain silhouetted under a full moon. Double-height suite, hardwood floor, neutral high-quality linen bedding with a chunky knit throw at the foot of the bed, built-in side gas fireplace with soft flames. Window centered and occupying the upper two thirds; calm empty band in the middle third reserved for title type added later; bed foot in the lower edge. Indirect warm amber light from design lamps and the fireplace inside; cool moonlight outside; realistic exposure balance through the glass. Eye level from the bed, 24 mm lens, deep focus, tripod-level horizon. Photorealistic luxury hotel photography, calm, premium, natural colors. deep night blue, warm amber, champagne gold #E5C598 accents. Avoid: artificial stars, glitter or particles, ocean surf or large waves, people, boats, text, logos, watermarks, purple sky, oversaturation",
+        "referenceImages": [],
+        "estimated_credits": 10
+      },
+      "execution": "disabled — paid call needs approval (CLAUDE.md §2)"
+    }
+  ],
+  "recommended_native": [
+    "openai_gpt_image",
+    "gemini_nano_banana"
+  ]
+}

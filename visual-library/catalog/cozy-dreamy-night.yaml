@@ -1,0 +1,77 @@
+# Cozy Dream Nights (brand id cozy-dreamy-night). Source of truth for the approved texts:
+# Google Drive doc "MANUAL VÍDEOS YOUTUBE COZYDREAM" (id 1b2GGTkaBZ7r4QOHanOf20KWkmEG4-8FfX9kOIstdHaM), read 2026-12-07.
+# Templates below are condensed from that manual without changing its rules.
+entries:
+  - id: cozy-ambient-animation-director-v2
+    title: Universal cinematic animation director V2.0 (still → living photograph)
+    brand: cozy-dreamy-night
+    use_case: ambient_plate
+    status: approved
+    approved_by: "Luciana (manual, Nov 2026)"
+    models: [image_to_video]            # Veo / Runway / Kling via Weave; not an image-generation prompt
+    tags: [loop, ambient, sleep, fireplace, clouds, water, locked-camera, image-to-video]
+    source: "Drive manual §'UNIVERSAL CINEMATIC ANIMATION DIRECTOR — V2.0'"
+    template: >-
+      Animate the uploaded image into an ultra-realistic, luxury sleep-ambience living photograph.
+      CAMERA: absolutely locked — no zoom, pan, tilt, dolly, tracking, shake, parallax, reframing or perspective change;
+      architecture, furniture and landmarks stay pixel-stable.
+      MOTION: only natural elements already visible ({moving_elements}); delicate, slow, never the focus. Do not add elements.
+      LOOP: cyclic motion; first and last frames match in composition, lighting and color; no jump, reset, flash or
+      ping-pong; if an element cannot loop seamlessly, keep it still.
+      LOOK: preserve original palette, lighting and materials; photorealistic, elegant, warm.
+      OUTPUT: 16:9, highest available resolution, 8–10 s, no audio, no text, titles, logos or watermarks.
+    priorities: [preserve original image, locked camera, natural elements only, minimal motion, seamless loop, premium realism]
+    qa_profile: cozy_ambient_loop
+    known_failures: [camera drift/zoom, visible loop reset, invented elements, artificial stars, ocean waves on sheltered water]
+
+  - id: cozy-correction-calm-water
+    title: Targeted correction — sheltered bay water (from Guanabara Bay case)
+    brand: cozy-dreamy-night
+    use_case: edit
+    status: approved
+    models: [image_to_video]
+    tags: [correction, water, bay, waves, reflections, rio]
+    source: "Drive manual §'ANIMATION CORRECTION | GUANABARA BAY'"
+    template: >-
+      Targeted animation correction, not a new scene. The water is {water_body}, a sheltered body of water, not open
+      ocean. Remove rolling surf, wave crests and repetitive large wave patterns; only extremely subtle, low-amplitude
+      ripples; moonlight reflection shimmers gently; distant city reflections stay soft and stable. Preserve everything
+      else: locked camera, {fixed_landmarks}, interior lighting, existing fireplace animation, very slow clouds.
+      No new objects, boats, people, birds, text, logos or music. Seamless loop, no directional water motion that resets.
+    qa_profile: cozy_ambient_loop
+    known_failures: ["Model renders sheltered bays as open ocean surf"]
+
+  - id: cozy-night-sky-realism
+    title: Realistic night sky — darker, no artificial stars (from Brasília case)
+    brand: cozy-dreamy-night
+    use_case: ambient_plate
+    status: approved
+    models: [image_to_video, gemini_nano_banana, openai_gpt_image]
+    tags: [sky, night, stars, moon, brasilia, realism]
+    source: "Drive manual §'PROJECT: Cozy Dream Nights — Brasília, Brazil'"
+    template: >-
+      Deep midnight-blue sky about 20–25% darker than the reference, with a subtle natural gradient (not black, not bright
+      blue or purple). Remove all artificial stars, sparkling dots, glitter and light particles. The moon, if present,
+      keeps constant shape, size, brightness and position. City lights stable, no blinking. It must read as a real
+      night photograph, not a fantasy scene.
+    avoid: [artificial stars, glitter, particles, purple sky, oversaturation, moving moon, blinking lights]
+    qa_profile: cozy_ambient_loop
+    automated_checks: [no_artificial_stars, no_flicker, camera_locked]
+
+  - id: cozy-thumbnail-moonlight-v1
+    title: YouTube thumbnail template "MOONLIGHT IN {DESTINATION}"
+    brand: cozy-dreamy-night
+    use_case: thumbnail
+    status: approved
+    models: [gemini_nano_banana, openai_gpt_image, canva]
+    tags: [thumbnail, youtube, typography, layout, 16x9]
+    source: "Drive manual §'CRIAR MINIATURA' (template_version 1.0)"
+    layout:
+      top: "Official COZY DREAM logo file, centered (never generated — composited from the official file)"
+      middle: ["MOONLIGHT IN", "{DESTINATION}"]
+      bottom_bar: "dark translucent band: SOFT JAZZ • FIREPLACE • {DURATION}"
+    visual_identity: { primary_text: "#E5C598 soft metallic gold / champagne", ambient_light: warm amber, background: deep night blue / full-moon night }
+    typography: { titles: "elegant high-luxury serif, uppercase (family not yet specified)", footer: "clean spaced sans-serif, uppercase" }
+    interior_rules: "POV from a luxury double bed facing a column-free panoramic window; neutral linen, chunky knit throw; indirect amber design lamps; built-in side gas fireplace; double-height ceiling; hardwood floor."
+    production_rule: "Generate the background plate without text or logo; set type and composite the official logo in Canva or Remotion."
+    qa_profile: cozy_thumbnail_16x9

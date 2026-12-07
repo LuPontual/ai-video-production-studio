@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://github.com/LuPontual/ai-video-production-studio/schemas/visual-brief.schema.json",
+  "title": "Visual brief (model-agnostic)",
+  "description": "One still image to be generated or edited. Adapters in studio/visual/adapters.py translate it per model. English prompt fields; audience-facing text may be any language.",
+  "type": "object",
+  "required": ["id", "brand", "use_case", "output", "subject", "constraints"],
+  "additionalProperties": false,
+  "properties": {
+    "id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,80}$"},
+    "brand": {"enum": ["lullia", "personal-brand", "cozy-dreamy-night", "surf-pontual"]},
+    "use_case": {"enum": ["keyframe", "thumbnail", "social_static", "carousel_slide", "ambient_plate", "reference_asset", "edit"]},
+    "catalog_entry": {"type": "string", "description": "id of the visual-library/catalog entry this brief instantiates"},
+    "output": {
+      "type": "object",
+      "required": ["aspect_ratio", "target_px", "native_required"],
+      "additionalProperties": false,
+      "properties": {
+        "aspect_ratio": {"type": "string", "pattern": "^[0-9]+:[0-9]+$"},
+        "target_px": {"type": "array", "items": {"type": "integer", "minimum": 64}, "minItems": 2, "maxItems": 2},
+        "native_required": {"type": "boolean", "description": "true = the model must output target_px natively; an upscale fails QA"},
+        "format": {"enum": ["png", "jpeg", "webp"], "default": "png"},
+        "transparent_background": {"type": "boolean", "default": false}
+      }
+    },
+    "subject": {"type": "string", "minLength": 10},
+    "setting": {"type": "string"},
+    "composition": {"type": "string"},
+    "lighting": {"type": "string"},
+    "camera": {"type": "string", "description": "shot type, angle, lens, depth of field"},
+    "style": {"type": "string"},
+    "palette": {"type": "array", "items": {"type": "string"}},
+    "text_in_image": {"type": "array", "items": {"type": "string"}, "description": "exact strings to render; empty = no text"},
+    "preserve": {"type": "array", "items": {"type": "string"}, "description": "for edits: what must stay unchanged"},
+    "references": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["path", "role", "rights"],
+        "properties": {
+          "path": {"type": "string"},
+          "tag": {"type": "string", "pattern": "^[A-Za-z][A-Za-z0-9_]{0,31}$"},
+          "role": {"enum": ["object", "character", "style", "composition", "edit_base"]},
+          "rights": {"type": "string"}
+        }
+      }
+    },
+    "constraints": {
+      "type": "object",
+      "required": ["avoid"],
+      "properties": {
+        "avoid": {"type": "array", "items": {"type": "string"}},
+        "no_logos_generated": {"const": true},
+        "no_real_people_likeness": {"type": "boolean", "default": true}
+      }
+    },
+    "qa_profile": {"type": "string", "description": "key in config/visual/qa-profiles.yaml"},
+    "notes": {"type": "string"}
+  }
+}

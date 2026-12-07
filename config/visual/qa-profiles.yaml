@@ -1,0 +1,63 @@
+# Visual QA profiles — consumed by studio/visual/visual_qa.py.
+# mandatory: a failed check BLOCKS approval regardless of any average (LUNA AI master prompt §16).
+# Creative rubric scores (0–10) are human/Claude-assigned against the written criteria; they are never computed.
+version: 1
+
+creative_rubric:            # each scored 0–10; approval target ≥ 9 on every applicable line, none < 7
+  brief_fidelity: "Every element named in the brief is present; nothing unrequested added."
+  composition: "Clear focal point, intentional negative space, horizon/lines level, usable in the target crop/safe area."
+  lighting_realism: "Light is motivated by a visible or implied source; shadows and reflections agree with it."
+  material_detail: "Textures (fabric, wood, glass, skin) hold up at 100% crop; no smearing, melting or repeated patterns."
+  anatomy_geometry: "No extra/missing fingers, warped architecture, bent straight lines or impossible perspective."
+  brand_fit: "Palette, mood and typography match the brand profile; no off-brand aesthetics."
+  text_accuracy: "Rendered text is spelled exactly as briefed, legible, and nowhere else (or no text at all)."
+  premium_finish: "Would pass as a still from a high-end commercial; no generic AI look (plastic skin, oversaturation, HDR halo)."
+
+profiles:
+  still_universal:
+    kind: image
+    mandatory:
+      - resolution_native            # verify_resolution verdict == native (unless brief allows upscale)
+      - meets_target_pixels
+      - aspect_matches_target
+      - highlights_not_clipped       # <= 1.5% of pixels at 253+
+      - shadows_not_crushed          # <= 8% at <= 2 (night profiles override)
+      - not_soft                     # laplacian std >= 6 at analysis scale
+    thresholds: { clip_highlights_pct: 1.5, clip_shadows_pct: 8.0, laplacian_std_min: 6.0, saturation_max: 0.45 }
+    advisory: [saturation_restrained, palette_proximity]
+
+  cozy_thumbnail_16x9:
+    extends: still_universal
+    target_px: [1280, 720]           # YouTube thumbnail minimum; master at 3840x2160 recommended
+    thresholds: { clip_shadows_pct: 15.0 }
+    human_mandatory: [logo_is_official_file_untouched, text_spelled_exactly]
+
+  cozy_ambient_loop:
+    kind: video
+    source_doc: "Drive: MANUAL VÍDEOS YOUTUBE COZYDREAM (Cozy Dream Nights manual — approved failure modes)"
+    target_px: [1920, 1080]          # manual: 1920x1080 preferred, minimum 1280x720
+    min_px: [1280, 720]
+    fps_allowed: [24, 25, 30]
+    duration_s: [8, 10]              # master loop clip; long-form renders skip this check
+    mandatory:
+      - camera_locked                # global drift between frames <= 0.5 px, no zoom
+      - static_area_stable           # >= 80% of pixels nearly static over the clip
+      - loop_seam_invisible          # last→first transition looks like an ordinary step (cell-wise) and first≈last frame
+      - no_artificial_stars          # sky ROI: isolated bright points <= max_star_points
+      - no_flicker                   # frame-mean luma: no step > 3x median step and range <= 6 levels
+      - no_audio_in_master_clip      # manual: no generated music/speech in the clip
+      - resolution_native
+    thresholds:
+      max_drift_px: 0.5
+      max_scale_change: 0.002
+      static_pixel_std: 2.0
+      static_fraction_min: 0.80
+      seam_floor_levels: 2.0       # cell-wise mean abs diff (gray levels) always tolerated at the seam
+      seam_step_ratio: 3.0         # seam may be up to 3x the 99th-percentile ordinary step
+      first_last_psnr_min_db: 30.0
+      sky_roi: [0.0, 0.0, 1.0, 0.33]   # x, y, w, h as fractions; override per scene
+      star_luma_delta: 45
+      star_max_area_px: 12
+      max_star_points: 3
+      flicker_step_ratio: 3.0
+      flicker_range_levels: 6.0

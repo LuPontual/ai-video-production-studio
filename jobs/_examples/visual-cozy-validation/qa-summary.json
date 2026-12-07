@@ -1,0 +1,200 @@
+{
+  "run_at": "2026-12-07",
+  "tools": "studio.visual.visual_qa / verify_resolution",
+  "ambient_loop": [
+    {
+      "fixture": "clean",
+      "decision": "TECHNICAL_PASS_AWAITING_CREATIVE_REVIEW",
+      "mandatory_failed": [],
+      "drift_px": 0.0,
+      "scale": 0.0,
+      "static_fraction": 0.9657,
+      "seam_cell_mad": 2.176,
+      "seam_limit": 4.421,
+      "stars": 0,
+      "flicker_range": 0.899,
+      "audio_streams": 0,
+      "resolution": "native 1920x1080"
+    },
+    {
+      "fixture": "seam",
+      "decision": "BLOCKED",
+      "mandatory_failed": [
+        "loop_seam_invisible"
+      ],
+      "drift_px": 0.0,
+      "scale": 0.0,
+      "static_fraction": 0.9648,
+      "seam_cell_mad": 37.266,
+      "seam_limit": 2.966,
+      "stars": 0,
+      "flicker_range": 1.19,
+      "audio_streams": 0,
+      "resolution": "native 1920x1080"
+    },
+    {
+      "fixture": "stars",
+      "decision": "BLOCKED",
+      "mandatory_failed": [
+        "no_artificial_stars"
+      ],
+      "drift_px": 0.0,
+      "scale": 0.0,
+      "static_fraction": 0.9657,
+      "seam_cell_mad": 2.176,
+      "seam_limit": 4.421,
+      "stars": 40,
+      "flicker_range": 0.899,
+      "audio_streams": 0,
+      "resolution": "native 1920x1080"
+    },
+    {
+      "fixture": "flash",
+      "decision": "BLOCKED",
+      "mandatory_failed": [
+        "static_area_stable",
+        "no_flicker"
+      ],
+      "drift_px": 0.0,
+      "scale": 0.0,
+      "static_fraction": 0.343,
+      "seam_cell_mad": 2.176,
+      "seam_limit": 16.015,
+      "stars": 0,
+      "flicker_range": 20.222,
+      "audio_streams": 0,
+      "resolution": "native 1920x1080"
+    },
+    {
+      "fixture": "drift",
+      "decision": "BLOCKED",
+      "mandatory_failed": [
+        "camera_locked",
+        "static_area_stable",
+        "loop_seam_invisible"
+      ],
+      "drift_px": 11.791,
+      "scale": 5e-05,
+      "static_fraction": 0.3501,
+      "seam_cell_mad": 11.344,
+      "seam_limit": 3.484,
+      "stars": 0,
+      "flicker_range": 0.978,
+      "audio_streams": 0,
+      "resolution": "native 1920x1080"
+    },
+    {
+      "fixture": "zoom",
+      "decision": "BLOCKED",
+      "mandatory_failed": [
+        "resolution_native",
+        "camera_locked",
+        "static_area_stable",
+        "loop_seam_invisible"
+      ],
+      "drift_px": 13.275,
+      "scale": 0.01213,
+      "static_fraction": 0.3446,
+      "seam_cell_mad": 14.918,
+      "seam_limit": 11.699,
+      "stars": 0,
+      "flicker_range": 1.104,
+      "audio_streams": 0,
+      "resolution": "1920x1080 (upscaled from ~1536x864)"
+    },
+    {
+      "fixture": "audio",
+      "decision": "BLOCKED",
+      "mandatory_failed": [
+        "no_audio_in_master_clip"
+      ],
+      "drift_px": 0.0,
+      "scale": 0.0,
+      "static_fraction": 0.9657,
+      "seam_cell_mad": 2.176,
+      "seam_limit": 4.421,
+      "stars": 0,
+      "flicker_range": 0.899,
+      "audio_streams": 1,
+      "resolution": "native 1920x1080"
+    },
+    {
+      "fixture": "upscaled",
+      "decision": "BLOCKED",
+      "mandatory_failed": [
+        "resolution_native"
+      ],
+      "drift_px": 0.0,
+      "scale": 0.0,
+      "static_fraction": 0.9655,
+      "seam_cell_mad": 3.172,
+      "seam_limit": 4.266,
+      "stars": 0,
+      "flicker_range": 0.885,
+      "audio_streams": 0,
+      "resolution": "1920x1080 (upscaled from ~960x540)"
+    }
+  ],
+  "resolution": [
+    {
+      "fixture": "native4k.png",
+      "roundtrip_psnr_db": {
+        "1.25": 37.08,
+        "1.5": 35.56,
+        "2.0": 34.41,
+        "3.0": 33.64
+      },
+      "verdict": "native",
+      "label": "native 4K",
+      "pass": true
+    },
+    {
+      "fixture": "up4k.png",
+      "roundtrip_psnr_db": {
+        "1.25": 52.92,
+        "1.5": 50.04,
+        "2.0": 45.62,
+        "3.0": 37.19
+      },
+      "verdict": "upscaled",
+      "label": "3840x2160 (upscaled from ~1920x1080)",
+      "pass": false
+    },
+    {
+      "fixture": "up4k_from720.png",
+      "roundtrip_psnr_db": {
+        "1.25": 53.92,
+        "1.5": 52.96,
+        "2.0": 51.42,
+        "3.0": 44.57
+      },
+      "verdict": "upscaled",
+      "label": "3840x2160 (upscaled from ~1280x720)",
+      "pass": false
+    },
+    {
+      "fixture": "cozy_still_native.png",
+      "roundtrip_psnr_db": {
+        "1.25": 34.79,
+        "1.5": 32.33,
+        "2.0": 29.83,
+        "3.0": 27.88
+      },
+      "verdict": "native",
+      "label": "native 1920x1080",
+      "pass": true
+    },
+    {
+      "fixture": "cozy_still_upscaled.png",
+      "roundtrip_psnr_db": {
+        "1.25": 51.9,
+        "1.5": 48.57,
+        "2.0": 43.81,
+        "3.0": 33.3
+      },
+      "verdict": "upscaled",
+      "label": "1920x1080 (upscaled from ~960x540)",
+      "pass": false
+    }
+  ]
+}
