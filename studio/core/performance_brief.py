@@ -8,6 +8,8 @@ Usage:
   python3 studio/core/performance_brief.py baseline --ledger LEDGER.json --brand personal-brand [--content-line lullia_ai]
   python3 studio/core/performance_brief.py validate BRIEF.json --ledger LEDGER.json [--brand lullia]
   python3 studio/core/performance_brief.py diagnose --ledger LEDGER.json --piece PIECE_ID [--cohort content_line|brand]
+  python3 studio/core/performance_brief.py ingest --ledger LEDGER.json --rows METRICOOL_ROWS.json --fields IGRE01,IGRE06,... \
+          --brand personal-brand --read-at 2026-12-06 [--kind instagram_reel]
 
 Rules enforced:
   * Numbers come only from the ledger (no defaults, no invented benchmarks).
@@ -163,6 +165,81 @@ def cmd_diagnose(a):
     return 0
 
 
+# --- Closed loop: ingestion -------------------------------------------------------------------
+# Single source of truth per metric: each ledger metric maps to exactly one platform field.
+METRIC_REGISTRY = {
+    "instagram_reel": {
+        "date": "IGRE01", "published_at": "IGRE02", "url": "IGRE06", "engagement_rate_pct": "IGRE08", "reach": "IGRE11",
+        "saves": "IGRE12", "shares": "IGRE21", "comments": "IGRE07", "views": "IGRE23",
+        "avg_watch_time_s": "IGRE24", "view_rate_3s_pct": "IGRE28", "skip_rate_3s_pct": "IGRE30",
+    },
+}
+
+
+def _num(v):
+    try:
+        return round(float(v), 2)
+    except (TypeError, ValueError):
+        return None
+
+
+def cmd_ingest(a):
+    """Append a Metricool read to the ledger. Never overwrites earlier reads; idempotent per (piece, read_at)."""
+    ledger = load(a.ledger)
+    rows = load(a.rows)
+    fields = a.fields.split(",")
+    reg = METRIC_REGISTRY[a.kind]
+    inv = {fid: name for name, fid in reg.items()}
+    unknown = [f for f in fields if f not in inv]
+    if unknown:
+        print(json.dumps({"error": f"fields not in registry for {a.kind}: {unknown}"}))
+        return 2
+    rows = rows.get("rows", rows)
+    by_url = {p.get("url"): p for p in ledger.setdefault("pieces", [])}
+    added, appended, skipped = 0, 0, 0
+    for row in rows:
+        rec = dict(zip(fields, row))
+        url = rec.get(reg["url"])
+        if not url:
+            continue
+        metrics = {inv[f]: _num(v) for f, v in rec.items() if inv[f] not in ("date", "published_at", "url")}
+        piece = by_url.get(url)
+        if piece is None:
+            if not a.brand:
+                print(json.dumps({"error": "new piece needs --brand (brand isolation)"}))
+                return 2
+            d = str(rec.get(reg["date"]) or rec.get(reg["published_at"]) or "")[:8]
+            piece = {"piece_id": f"ig-{d}-{url.rstrip('/').split('/')[-1]}", "brand": a.brand,
+                     "content_line": "unclassified", "content_line_source": "pending_review",
+                     "network": "instagram", "format": "reel",
+                     "published": f"{d[:4]}-{d[4:6]}-{d[6:]}" if len(d) == 8 else None,
+                     "url": url, "metrics": {}, "reads": [], "hypotheses_tested": []}
+            ledger["pieces"].append(piece)
+            by_url[url] = piece
+            added += 1
+        elif a.brand and piece.get("brand") != a.brand:
+            skipped += 1  # never write another brand's record
+            continue
+        if rec.get(reg["published_at"]):
+            s = str(rec[reg["published_at"]])
+            piece["published_at"] = f"{s[:4]}-{s[4:6]}-{s[6:8]}T{s[8:10]}:{s[10:12]}" if len(s) >= 12 else s
+        reads = piece.setdefault("reads", [])
+        if any(r.get("read_at") == a.read_at for r in reads):
+            skipped += 1
+            continue
+        reads.append({"read_at": a.read_at, "source": a.source, "metrics": metrics})
+        piece["metrics"].update({k: v for k, v in metrics.items() if v is not None})
+        piece["metrics_source"] = f"{a.source}, read {a.read_at}"
+        appended += 1
+    ledger["metric_registry"] = METRIC_REGISTRY
+    with open(a.ledger, "w", encoding="utf-8") as fh:
+        json.dump(ledger, fh, ensure_ascii=False, indent=2)
+    print(json.dumps({"added": added, "reads_appended": appended, "skipped": skipped,
+                      "pieces_pending_classification": [p["piece_id"] for p in ledger["pieces"]
+                                                         if p.get("content_line") == "unclassified"]}, indent=2))
+    return 0
+
+
 def main(argv=None):
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     sub = ap.add_subparsers(dest="cmd", required=True)
@@ -170,9 +247,14 @@ def main(argv=None):
     v = sub.add_parser("validate"); v.add_argument("brief"); v.add_argument("--ledger"); v.add_argument("--brand")
     d = sub.add_parser("diagnose"); d.add_argument("--ledger", required=True); d.add_argument("--piece", required=True)
     d.add_argument("--cohort", choices=["content_line", "brand"], default="content_line")
+    g = sub.add_parser("ingest"); g.add_argument("--ledger", required=True); g.add_argument("--rows", required=True)
+    g.add_argument("--fields", required=True, help="comma-separated Metricool field IDs, in row order")
+    g.add_argument("--kind", default="instagram_reel", choices=sorted(METRIC_REGISTRY))
+    g.add_argument("--brand"); g.add_argument("--read-at", dest="read_at", required=True)
+    g.add_argument("--source", default="metricool")
     a = ap.parse_args(argv)
     try:
-        return {"baseline": cmd_baseline, "validate": cmd_validate, "diagnose": cmd_diagnose}[a.cmd](a)
+        return {"baseline": cmd_baseline, "validate": cmd_validate, "diagnose": cmd_diagnose, "ingest": cmd_ingest}[a.cmd](a)
     except (OSError, json.JSONDecodeError, KeyError) as exc:
         print(json.dumps({"error": f"{type(exc).__name__}: {exc}"}))
         return 2

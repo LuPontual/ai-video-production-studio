@@ -37,3 +37,11 @@ and `cover` as props.
 ## Data gaps (2026-12-06)
 Metricool brand 6368988 links Instagram only. TikTok, YouTube and LinkedIn require linking in Metricool.
 Instagram retention (IGRE27) and duration (IGRE26) return null for this account.
+
+## Ingestion (v1.1, 2026-12-06)
+`performance_brief.py ingest` appends a Metricool read to the ledger:
+- `METRIC_REGISTRY` maps each ledger metric to exactly one platform field (single source of truth).
+- Reads are appended to `reads[]` with `read_at` and `source`; an existing `(piece, read_at)` is skipped (idempotent); earlier reads are never overwritten.
+- New pieces require `--brand`; a row whose URL belongs to another brand is skipped (brand isolation).
+- New pieces enter as `content_line: unclassified` and are excluded from cohorts until classified.
+- The weekly scheduled task "Performance Intelligence — weekly ingest" runs: Metricool read → ingest → Reel Doctor post-flight → brief recommendations.
