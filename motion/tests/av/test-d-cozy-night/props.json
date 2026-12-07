@@ -1,0 +1,48 @@
+{
+  "jobId": "20261207-test-d-cozy-night",
+  "brand": {
+    "id": "cozy-dreamy-night"
+  },
+  "image": "brands/cozy-dreamy-night/images/midnight_manhattan_001_lowres.png",
+  "loopS": 10,
+  "durationS": 30,
+  "regions": {
+    "fire": {
+      "x": 0,
+      "y": 465,
+      "w": 370,
+      "h": 175
+    },
+    "window": {
+      "x": 430,
+      "y": 0,
+      "w": 1080,
+      "h": 630
+    },
+    "tree": {
+      "x": 1560,
+      "y": 0,
+      "w": 360,
+      "h": 705
+    }
+  },
+  "intensity": {
+    "fire": 0.6,
+    "snow": 0.55,
+    "tree": 0.4
+  },
+  "audio": [
+    {
+      "src": "brands/cozy-dreamy-night/audio/piano_original_40s.mp3",
+      "gainDb": 0,
+      "role": "music"
+    },
+    {
+      "src": "brands/cozy-dreamy-night/audio/lareira_original_40s.mp3",
+      "gainDb": -10,
+      "role": "fireplace"
+    }
+  ],
+  "audioFadeS": 3,
+  "seed": 7
+}

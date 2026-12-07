@@ -1,0 +1,23 @@
+{
+  "jobId": "20261207-test-e-cross-platform",
+  "aspect": "1:1",
+  "brand": {
+    "id": "lullia"
+  },
+  "statement": [
+    "A inteligência artificial",
+    "já participa das decisões."
+  ],
+  "counterpoint": [
+    "A diferença está",
+    "em como ela é conduzida."
+  ],
+  "pillars": [
+    "Estratégia",
+    "Método",
+    "Responsabilidade"
+  ],
+  "descriptor": "Estratégia de IA e transformação de negócios",
+  "url": "lullia.com.br",
+  "audio": "brands/lullia/audio/test-c-sound.wav"
+}

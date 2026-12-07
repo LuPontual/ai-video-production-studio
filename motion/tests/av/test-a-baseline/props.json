@@ -1,0 +1,26 @@
+{
+  "jobId": "20261207-test-a-baseline",
+  "brand": {
+    "id": "lullia"
+  },
+  "title": "Da estratégia à execução",
+  "steps": [
+    {
+      "n": "01",
+      "title": "Diagnóstico",
+      "body": "Onde a IA gera valor mensurável no seu negócio."
+    },
+    {
+      "n": "02",
+      "title": "Estratégia",
+      "body": "Prioridades, governança e métricas antes da tecnologia."
+    },
+    {
+      "n": "03",
+      "title": "Implementação",
+      "body": "Processos redesenhados, equipes preparadas, resultados acompanhados."
+    }
+  ],
+  "url": "lullia.com.br",
+  "audio": "brands/lullia/audio/test-a-sound.wav"
+}

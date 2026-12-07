@@ -32,3 +32,13 @@ C01 animatics v001/v002 (hooks A/B/C) · C02 CG film (direction rejected, kept a
 | Browser | Fallback to local chrome-headless-shell; `remotion.media` blocked (allowlist it to use Remotion's own browser) |
 | Brand tokens | **Pending** for all brands → neutral palette + visible PREVIEW badge |
 | License | Free License (≤ 3 people per producing entity); no paid services enabled |
+
+## Remotion A/V tests A–E (2026-12-07, branch `claude/project-thread-6s9eeo`)
+
+| Test | Result |
+|---|---|
+| A — baseline 16:9 (`LulliaBaseline`) | Rendered, QA pass, A/V sync measured: audio onsets +1.7 ms on 4 cues, −10 ms on the first (AAC pre-echo), visual onsets on the cue frame |
+| B — Pollo pilot (`PolloPilotCut`) | Composition + FFmpeg conform ready; **dry-run only** with a stand-in clip (the Pollo CDN is blocked from the cloud; file must come from the user's device) |
+| C — brand motion 9:16 (`LulliaBrandMotion`) | Rendered, QA pass |
+| D — Cozy night loop 30 s (`CozyNightLoop`) | Rendered, QA pass (−19 LUFS), loop periodicity min PSNR 54 dB, seams indistinguishable; 10-min stream-copy extension in 0.5 s. Plate is a low-res preview frame — master image pending |
+| E — cross-platform | Same master rendered 16:9 / 9:16 / 1:1, QA pass |

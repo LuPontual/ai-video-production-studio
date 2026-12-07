@@ -1,0 +1,14 @@
+{
+  "jobId": "20261207-test-b-pollo-pilot",
+  "brand": {
+    "id": "lullia"
+  },
+  "clipS": 6,
+  "endCardS": 4,
+  "crossfadeS": 0.6,
+  "descriptor": "Estratégia de IA e transformação de negócios",
+  "url": "lullia.com.br",
+  "audio": "brands/lullia/audio/test-b-sound.wav",
+  "clip": "brands/lullia/footage/pollo_pilot_conformed.mp4",
+  "standInLabel": null
+}

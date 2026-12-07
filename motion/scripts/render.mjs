@@ -34,6 +34,8 @@ const { values: a } = parseArgs({
     composition: { type: "string", default: "VerticalReel" },
     qa: { type: "boolean", default: false },
     concurrency: { type: "string" },
+    loudness: { type: "string" },
+    preset: { type: "string" },
   },
 });
 if (!a.props || !a.out) {
@@ -118,7 +120,24 @@ await renderMedia({
     if (pct >= lastPct + 10) { lastPct = pct; console.error(`render ${pct}%`); }
   },
 });
-const renderSeconds = (Date.now() - t0) / 1000;
+let renderSeconds = (Date.now() - t0) / 1000;
+
+// Optional loudness finishing pass (FFmpeg two-pass loudnorm, linear gain, video stream copied untouched).
+const hasAudio = () => execFileSync("ffprobe", ["-v", "error", "-select_streams", "a", "-show_entries", "stream=index", "-of", "csv=p=0", outPath]).toString().trim() !== "";
+let loudnessPass = null;
+if (a.loudness && !overlay && hasAudio()) {
+  const target = Number(a.loudness);
+  const lnBase = `loudnorm=I=${target}:TP=-1.5:LRA=11`;
+  const m = spawnSync("ffmpeg", ["-hide_banner", "-nostats", "-i", outPath, "-map", "0:a:0", "-af", `${lnBase}:print_format=json`, "-f", "null", "-"], { encoding: "utf8" });
+  const j = JSON.parse(m.stderr.slice(m.stderr.lastIndexOf("{"), m.stderr.lastIndexOf("}") + 1));
+  const filter = `${lnBase}:measured_I=${j.input_i}:measured_TP=${j.input_tp}:measured_LRA=${j.input_lra}:measured_thresh=${j.input_thresh}:offset=${j.target_offset}:linear=true`;
+  const tmp = outPath.replace(/\.mp4$/, ".loudnorm.tmp.mp4");
+  const args = ["-hide_banner", "-y", "-i", outPath, "-map", "0:v:0", "-map", "0:a:0", "-c:v", "copy", "-af", `${filter},atrim=0:${composition.durationInFrames / composition.fps}`, "-shortest", "-ar", "48000", "-c:a", "aac", "-b:a", "192k", "-movflags", "+faststart", tmp];
+  execFileSync("ffmpeg", args, { stdio: ["ignore", "ignore", "pipe"] });
+  fs.renameSync(tmp, outPath);
+  loudnessPass = { target_lufs: target, measured_input: { I: j.input_i, TP: j.input_tp, LRA: j.input_lra }, ffmpeg_args: args.map((x) => (x === tmp ? "<out>" : x === outPath ? "<in>" : x)) };
+  renderSeconds = (Date.now() - t0) / 1000;
+}
 
 const manifest = {
   rendered_at: new Date().toISOString(),
@@ -126,6 +145,7 @@ const manifest = {
   brand: brandId,
   composition: { id: composition.id, width: composition.width, height: composition.height, fps: composition.fps, durationInFrames: composition.durationInFrames },
   settings: { ...settings, concurrency, mode: props.mode },
+  loudness_pass: loudnessPass,
   tools: {
     node: process.version,
     remotion: pkgVersion("remotion"),
@@ -142,9 +162,13 @@ fs.writeFileSync(`${outPath}.render.json`, JSON.stringify(manifest, null, 2) + "
 
 let qaStatus = null;
 if (a.qa) {
-  const preset = composition.width === 1080 && composition.height === 1920 ? "vertical_1080" : null;
-  const qaOut = path.join(path.dirname(outPath), "qa_report.json");
-  const args = [path.join(REPO, "studio", "core", "qa.py"), outPath, "--preset", preset, "--expected-duration", String(composition.durationInFrames / composition.fps), "--no-audio-ok", "--out", qaOut];
+  const bySize = { "1080x1920": "vertical_1080", "1920x1080": "horizontal_1080", "1080x1080": "square_1080", "1080x1350": "portrait_4x5", "3840x2160": "horizontal_2160" };
+  const preset = a.preset ?? bySize[`${composition.width}x${composition.height}`];
+  if (!preset) { console.error(`no QA preset for ${composition.width}x${composition.height}; pass --preset`); process.exit(2); }
+  const qaOut = `${outPath.replace(/\.(mp4|mov)$/, "")}.qa.json`;
+  const args = [path.join(REPO, "studio", "core", "qa.py"), outPath, "--preset", preset, "--fps", String(composition.fps), "--expected-duration", String(composition.durationInFrames / composition.fps), "--out", qaOut];
+  if (a.loudness) args.push("--loudness", a.loudness);
+  if (!hasAudio()) args.push("--no-audio-ok");
   const r = spawnSync("python3", args, { encoding: "utf8" });
   qaStatus = r.status === 0 ? "pass" : "fail";
   process.stderr.write(r.stdout + r.stderr);

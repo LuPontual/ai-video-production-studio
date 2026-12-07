@@ -1,0 +1,8 @@
+{
+  "_doc": "Test A timeline (single source for the composition and for scripts/make-sound.mjs). Seconds. Audio hits land exactly on 'cues'.",
+  "fps": 30,
+  "transitionS": 0.5,
+  "scenes": [3.2, 2.6, 2.6, 2.6, 3.0],
+  "cues": [0.3, 3.2, 5.3, 7.4, 9.5],
+  "durationS": 12.0
+}
