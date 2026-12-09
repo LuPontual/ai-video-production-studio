@@ -1,0 +1,86 @@
+{
+  "rendered_at": "2026-12-09T17:26:47.162Z",
+  "job_id": "20261209-lullia-reel-geo-narrated",
+  "brand": "lullia",
+  "composition": {
+    "id": "GeoNarratedReel",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 1158
+  },
+  "settings": {
+    "codec": "h264",
+    "crf": 18,
+    "pixelFormat": "yuv420p",
+    "colorSpace": "bt709",
+    "x264Preset": "medium",
+    "imageFormat": "jpeg",
+    "jpegQuality": 92,
+    "concurrency": 4,
+    "mode": "preview"
+  },
+  "loudness_pass": {
+    "target_lufs": -14,
+    "measured_input": {
+      "I": "-15.58",
+      "TP": "-2.82",
+      "LRA": "5.00"
+    },
+    "ffmpeg_args": [
+      "-hide_banner",
+      "-y",
+      "-i",
+      "<in>",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-c:v",
+      "copy",
+      "-af",
+      "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=-15.58:measured_TP=-2.82:measured_LRA=5.00:measured_thresh=-26.29:offset=-0.22:linear=true,atrim=0:38.6",
+      "-shortest",
+      "-ar",
+      "48000",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "192k",
+      "-movflags",
+      "+faststart",
+      "<out>"
+    ]
+  },
+  "tools": {
+    "node": "v22.23.5",
+    "remotion": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "browser": {
+      "source": "playwright-headless-shell",
+      "executable": "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+      "version": "Google Chrome for Testing 158.0.8127.88"
+    }
+  },
+  "inputs": {
+    "props": "jobs/20261209-lullia-reel-geo-narrated/props.json",
+    "props_sha256": "eb53b111a8bc93b5a689f2f0968fe8fa2116117f50d96934dfbb04fda7af1a0f",
+    "brief": "jobs/_examples/20261207-ig-reel-geo-motion-layer/performance_brief.json",
+    "hypotheses": [
+      "H-GEO-01",
+      "H-GEO-02"
+    ]
+  },
+  "output": {
+    "path": "jobs/20261209-lullia-reel-geo-narrated/renders/v005/lullia-geo-reel-9x16-ptBR-enSubs.mp4",
+    "sha256": "6cf594a039e43e62f9baff3f79ca66303490f7511a9a6a9e21a6995f649d566a",
+    "bytes": 2995876
+  },
+  "render_seconds": 62.866,
+  "license": {
+    "product": "Remotion",
+    "tier": "Free License (individual / ≤3 people) — eligibility to be confirmed per producing entity",
+    "license_key": null
+  }
+}

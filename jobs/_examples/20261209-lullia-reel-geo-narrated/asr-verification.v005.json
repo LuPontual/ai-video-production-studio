@@ -1,0 +1,137 @@
+{
+ "file": "jobs/20261209-lullia-reel-geo-narrated/renders/v005/lullia-geo-reel-9x16-ptBR-enSubs.mp4",
+ "segments": [
+  {
+   "id": "s01",
+   "sub_start": 0.35,
+   "speech_onset": 0.35,
+   "offset_ms": 0,
+   "script": "Seu cliente já pergunta isso ao ChatGPT.",
+   "asr": "Seu cliente já pergunta isso ao chat GPT.",
+   "word_errors": 2,
+   "words": 7
+  },
+  {
+   "id": "s02",
+   "sub_start": 3.343,
+   "speech_onset": 3.09,
+   "offset_ms": -253,
+   "script": "Qual arquiteto você recomenda em Curitiba?",
+   "asr": "Fala que teto você recomenda em Curitiba.",
+   "word_errors": 3,
+   "words": 6
+  },
+  {
+   "id": "s03",
+   "sub_start": 5.669,
+   "speech_onset": 5.41,
+   "offset_ms": -259,
+   "script": "A resposta traz alguns nomes.",
+   "asr": "A resposta traz alguns nomes.",
+   "word_errors": 0,
+   "words": 5
+  },
+  {
+   "id": "s04",
+   "sub_start": 7.551,
+   "speech_onset": 7.3,
+   "offset_ms": -251,
+   "script": "E o seu nome não está lá.",
+   "asr": "e o seu nome não está lá.",
+   "word_errors": 0,
+   "words": 7
+  },
+  {
+   "id": "s05",
+   "sub_start": 9.296,
+   "speech_onset": 9.04,
+   "offset_ms": -256,
+   "script": "Se você não aparece aqui, não é falta de qualidade.",
+   "asr": "Se você não aparece aqui, não é falta de qualidade.",
+   "word_errors": 0,
+   "words": 10
+  },
+  {
+   "id": "s06",
+   "sub_start": 12.322,
+   "speech_onset": 12.07,
+   "offset_ms": -252,
+   "script": "É falta de informação que a inteligência artificial consiga ler.",
+   "asr": "É falta de informação que a inteligência artificial consiga ler.",
+   "word_errors": 0,
+   "words": 10
+  },
+  {
+   "id": "s07",
+   "sub_start": 16.095,
+   "speech_onset": 15.84,
+   "offset_ms": -255,
+   "script": "Para começar, três pontos.",
+   "asr": "para começar a ter es pontos.",
+   "word_errors": 3,
+   "words": 4
+  },
+  {
+   "id": "s08",
+   "sub_start": 17.846,
+   "speech_onset": 17.59,
+   "offset_ms": -256,
+   "script": "Um perfil completo no Google.",
+   "asr": "Um perfil completo no Google.",
+   "word_errors": 0,
+   "words": 5
+  },
+  {
+   "id": "s09",
+   "sub_start": 19.643,
+   "speech_onset": 19.39,
+   "offset_ms": -253,
+   "script": "Página de serviços com perguntas e respostas.",
+   "asr": "página de serviços com perguntas e respostas.",
+   "word_errors": 0,
+   "words": 7
+  },
+  {
+   "id": "s10",
+   "sub_start": 22.382,
+   "speech_onset": 22.13,
+   "offset_ms": -252,
+   "script": "Menções em sites confiáveis.",
+   "asr": "Mensões em sites confiáveis.",
+   "word_errors": 1,
+   "words": 4
+  },
+  {
+   "id": "s11",
+   "sub_start": 24.855,
+   "speech_onset": 24.6,
+   "offset_ms": -255,
+   "script": "Isso se chama GEO: otimização para buscas com inteligência artificial.",
+   "asr": "Isso se chama Geo, otimização para buscas com inteligência artificial.",
+   "word_errors": 0,
+   "words": 10
+  },
+  {
+   "id": "s12",
+   "sub_start": 29.26,
+   "speech_onset": 29.01,
+   "offset_ms": -250,
+   "script": "Comente a palavra GEO e receba o checklist da LULLIA.",
+   "asr": "comente a palavra \"Gel\" e receba o chacrista Lul",
+   "word_errors": 4,
+   "words": 10
+  },
+  {
+   "id": "s13",
+   "sub_start": 32.262,
+   "speech_onset": 32.01,
+   "offset_ms": -252,
+   "script": "LULLIA: estratégia de inteligência artificial para impacto nos negócios.",
+   "asr": "Lúlia - estratégia de inteligência artificial para impacto nos negócios.",
+   "word_errors": 1,
+   "words": 9
+  }
+ ],
+ "word_accuracy_pct": 85.1,
+ "total_words": 94
+}

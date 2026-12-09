@@ -32,6 +32,7 @@ export const LULLIA = {
     pedra: t("--pedra"),
     pedraD: t("--pedra-d"),
     latao: t("--latao"),
+    lataoD: t("--latao-d"),
     lataoL: t("--latao-l"),
   },
   foil: t("--foil"),

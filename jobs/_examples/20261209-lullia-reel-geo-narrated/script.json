@@ -1,0 +1,113 @@
+{
+ "_note": "Narration script derived from performance_brief 2026-12-07-reel-geo-pergunte-ao-chatgpt (jobs/_examples/20261207-ig-reel-geo-motion-layer). 'tts' is the phonetic spelling sent to the voice; 'pt' is the canonical text; 'en' is the subtitle.",
+ "leadInS": 0.35,
+ "tailS": 2.2,
+ "segments": [
+  {
+   "id": "s01",
+   "beat": "hook",
+   "gapAfterS": 0.35,
+   "pt": "Seu cliente já pergunta isso ao ChatGPT.",
+   "tts": "Seu cliente já pergunta isso ao Chat G P T.",
+   "en": "Your clients are already asking ChatGPT this."
+  },
+  {
+   "id": "s02",
+   "beat": "demo",
+   "gapAfterS": 0.3,
+   "pt": "Qual arquiteto você recomenda em Curitiba?",
+   "tts": "Qual arquiteto você recomenda em Curitiba?",
+   "en": "\"Which architect do you recommend in Curitiba?\""
+  },
+  {
+   "id": "s03",
+   "beat": "demo",
+   "gapAfterS": 0.15,
+   "pt": "A resposta traz alguns nomes.",
+   "tts": "A resposta traz alguns nomes.",
+   "en": "The answer lists a few names."
+  },
+  {
+   "id": "s04",
+   "beat": "demo",
+   "gapAfterS": 0.45,
+   "pt": "E o seu nome não está lá.",
+   "tts": "E o seu nome não está lá.",
+   "en": "And your name isn't there."
+  },
+  {
+   "id": "s05",
+   "beat": "thesis",
+   "gapAfterS": 0.2,
+   "pt": "Se você não aparece aqui, não é falta de qualidade.",
+   "tts": "Se você não aparece aqui, não é falta de qualidade.",
+   "en": "If you don't show up here, it's not for lack of quality."
+  },
+  {
+   "id": "s06",
+   "beat": "thesis",
+   "gapAfterS": 0.45,
+   "pt": "É falta de informação que a inteligência artificial consiga ler.",
+   "tts": "É falta de informação que a inteligência artificial consiga ler.",
+   "en": "It's for lack of information that AI can read."
+  },
+  {
+   "id": "s07",
+   "beat": "list",
+   "gapAfterS": 0.2,
+   "pt": "Para começar, três pontos.",
+   "tts": "Para começar, três pontos.",
+   "en": "Three things to start with."
+  },
+  {
+   "id": "s08",
+   "beat": "list",
+   "gapAfterS": 0.2,
+   "pt": "Um perfil completo no Google.",
+   "tts": "Um perfil completo no Google.",
+   "en": "A complete Google Business Profile."
+  },
+  {
+   "id": "s09",
+   "beat": "list",
+   "gapAfterS": 0.2,
+   "pt": "Página de serviços com perguntas e respostas.",
+   "tts": "Página de serviços, com perguntas e respostas.",
+   "en": "A services page with questions and answers."
+  },
+  {
+   "id": "s10",
+   "beat": "list",
+   "gapAfterS": 0.45,
+   "pt": "Menções em sites confiáveis.",
+   "tts": "Menções em sites confiáveis.",
+   "en": "Mentions on trusted websites."
+  },
+  {
+   "id": "s11",
+   "beat": "cta",
+   "gapAfterS": 0.25,
+   "pt": "Isso se chama GEO: otimização para buscas com inteligência artificial.",
+   "tts": "Isso se chama Geo, otimização para buscas com inteligência artificial.",
+   "en": "It's called GEO: optimization for AI-powered search."
+  },
+  {
+   "id": "s12",
+   "beat": "cta",
+   "gapAfterS": 0.25,
+   "pt": "Comente a palavra GEO e receba o checklist da LULLIA.",
+   "tts": "Comente a palavra Geo, e receba o checklist da Lulia.",
+   "en": "Comment the word GEO to get the LULLIA checklist.",
+   "asrRef": "Comente a palavra GEO e receba o checklist da Lulia."
+  },
+  {
+   "id": "s13",
+   "beat": "cta",
+   "gapAfterS": 0.0,
+   "pt": "LULLIA: estratégia de inteligência artificial para impacto nos negócios.",
+   "tts": "Lulia. Estratégia de inteligência artificial para impacto nos negócios.",
+   "en": "LULLIA: AI strategy for business impact.",
+   "asrRef": "Lulia: estratégia de inteligência artificial para impacto nos negócios."
+  }
+ ]
+}

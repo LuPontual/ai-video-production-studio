@@ -1,0 +1,52 @@
+1
+00:00:00,350 --> 00:00:02,993
+Your clients are already asking ChatGPT this.
+
+2
+00:00:03,343 --> 00:00:05,369
+"Which architect do you recommend in Curitiba?"
+
+3
+00:00:05,669 --> 00:00:07,401
+The answer lists a few names.
+
+4
+00:00:07,551 --> 00:00:08,846
+And your name isn't there.
+
+5
+00:00:09,296 --> 00:00:12,122
+If you don't show up here, it's not for lack of quality.
+
+6
+00:00:12,322 --> 00:00:15,645
+It's for lack of information that AI can read.
+
+7
+00:00:16,095 --> 00:00:17,646
+Three things to start with.
+
+8
+00:00:17,846 --> 00:00:19,443
+A complete Google Business Profile.
+
+9
+00:00:19,643 --> 00:00:22,182
+A services page with questions and answers.
+
+10
+00:00:22,382 --> 00:00:24,405
+Mentions on trusted websites.
+
+11
+00:00:24,855 --> 00:00:29,010
+It's called GEO: optimization for AI-powered search.
+
+12
+00:00:29,260 --> 00:00:32,012
+Comment the word GEO to get the LULLIA checklist.
+
+13
+00:00:32,262 --> 00:00:36,397
+LULLIA: AI strategy for business impact.
+

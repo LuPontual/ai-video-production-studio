@@ -6,6 +6,8 @@ import { defaultLulliaBaselineProps, LulliaBaseline, lulliaBaselineSchema } from
 import baselineTimeline from "./compositions/LulliaBaseline/timeline.json";
 import { ASPECTS, BRAND_MOTION_TIMELINE, defaultLulliaBrandMotionProps, LulliaBrandMotion, lulliaBrandMotionSchema } from "./compositions/LulliaBrandMotion/LulliaBrandMotion";
 import { defaultPolloPilotCutProps, PolloPilotCut, polloPilotCutSchema } from "./compositions/PolloPilotCut/PolloPilotCut";
+import { GeoNarratedReel, geoNarratedReelSchema } from "./compositions/GeoNarratedReel/GeoNarratedReel";
+import geoDefaults from "./compositions/GeoNarratedReel/default-props.json";
 import { CozyNightLoop, cozyNightLoopSchema, defaultCozyNightLoopProps } from "./compositions/CozyNightLoop/CozyNightLoop";
 
 export const FPS = 30;
@@ -70,6 +72,18 @@ export const RemotionRoot: React.FC = () => (
       schema={cozyNightLoopSchema}
       defaultProps={defaultCozyNightLoopProps}
       calculateMetadata={({ props }) => ({ durationInFrames: Math.round(props.durationS * 24) })}
+    />
+    {/* GEO narrated reel (LULLIA), preset vertical_1080; duration from the measured narration timeline. */}
+    <Composition
+      id="GeoNarratedReel"
+      component={GeoNarratedReel}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={Math.round(geoDefaults.durationS * FPS)}
+      schema={geoNarratedReelSchema}
+      defaultProps={geoDefaults as never}
+      calculateMetadata={({ props }) => ({ durationInFrames: Math.round(props.durationS * FPS) })}
     />
   </>
 );

@@ -1,0 +1,52 @@
+1
+00:00:00,350 --> 00:00:02,993
+Seu cliente já pergunta isso ao ChatGPT.
+
+2
+00:00:03,343 --> 00:00:05,369
+Qual arquiteto você recomenda em Curitiba?
+
+3
+00:00:05,669 --> 00:00:07,401
+A resposta traz alguns nomes.
+
+4
+00:00:07,551 --> 00:00:08,846
+E o seu nome não está lá.
+
+5
+00:00:09,296 --> 00:00:12,122
+Se você não aparece aqui, não é falta de qualidade.
+
+6
+00:00:12,322 --> 00:00:15,645
+É falta de informação que a inteligência artificial consiga ler.
+
+7
+00:00:16,095 --> 00:00:17,646
+Para começar, três pontos.
+
+8
+00:00:17,846 --> 00:00:19,443
+Um perfil completo no Google.
+
+9
+00:00:19,643 --> 00:00:22,182
+Página de serviços com perguntas e respostas.
+
+10
+00:00:22,382 --> 00:00:24,405
+Menções em sites confiáveis.
+
+11
+00:00:24,855 --> 00:00:29,010
+Isso se chama GEO: otimização para buscas com inteligência artificial.
+
+12
+00:00:29,260 --> 00:00:32,012
+Comente a palavra GEO e receba o checklist da LULLIA.
+
+13
+00:00:32,262 --> 00:00:36,397
+LULLIA: estratégia de inteligência artificial para impacto nos negócios.
+

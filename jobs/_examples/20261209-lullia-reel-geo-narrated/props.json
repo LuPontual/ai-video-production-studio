@@ -1,0 +1,163 @@
+{
+ "durationS": 38.6,
+ "segments": [
+  {
+   "id": "s01",
+   "beat": "hook",
+   "pt": "Seu cliente já pergunta isso ao ChatGPT.",
+   "en": "Your clients are already asking ChatGPT this.",
+   "startS": 0.35,
+   "endS": 2.993
+  },
+  {
+   "id": "s02",
+   "beat": "demo",
+   "pt": "Qual arquiteto você recomenda em Curitiba?",
+   "en": "\"Which architect do you recommend in Curitiba?\"",
+   "startS": 3.343,
+   "endS": 5.369
+  },
+  {
+   "id": "s03",
+   "beat": "demo",
+   "pt": "A resposta traz alguns nomes.",
+   "en": "The answer lists a few names.",
+   "startS": 5.669,
+   "endS": 7.401
+  },
+  {
+   "id": "s04",
+   "beat": "demo",
+   "pt": "E o seu nome não está lá.",
+   "en": "And your name isn't there.",
+   "startS": 7.551,
+   "endS": 8.846
+  },
+  {
+   "id": "s05",
+   "beat": "thesis",
+   "pt": "Se você não aparece aqui, não é falta de qualidade.",
+   "en": "If you don't show up here, it's not for lack of quality.",
+   "startS": 9.296,
+   "endS": 12.122
+  },
+  {
+   "id": "s06",
+   "beat": "thesis",
+   "pt": "É falta de informação que a inteligência artificial consiga ler.",
+   "en": "It's for lack of information that AI can read.",
+   "startS": 12.322,
+   "endS": 15.645
+  },
+  {
+   "id": "s07",
+   "beat": "list",
+   "pt": "Para começar, três pontos.",
+   "en": "Three things to start with.",
+   "startS": 16.095,
+   "endS": 17.646
+  },
+  {
+   "id": "s08",
+   "beat": "list",
+   "pt": "Um perfil completo no Google.",
+   "en": "A complete Google Business Profile.",
+   "startS": 17.846,
+   "endS": 19.443
+  },
+  {
+   "id": "s09",
+   "beat": "list",
+   "pt": "Página de serviços com perguntas e respostas.",
+   "en": "A services page with questions and answers.",
+   "startS": 19.643,
+   "endS": 22.182
+  },
+  {
+   "id": "s10",
+   "beat": "list",
+   "pt": "Menções em sites confiáveis.",
+   "en": "Mentions on trusted websites.",
+   "startS": 22.382,
+   "endS": 24.405
+  },
+  {
+   "id": "s11",
+   "beat": "cta",
+   "pt": "Isso se chama GEO: otimização para buscas com inteligência artificial.",
+   "en": "It's called GEO: optimization for AI-powered search.",
+   "startS": 24.855,
+   "endS": 29.01
+  },
+  {
+   "id": "s12",
+   "beat": "cta",
+   "pt": "Comente a palavra GEO e receba o checklist da LULLIA.",
+   "en": "Comment the word GEO to get the LULLIA checklist.",
+   "startS": 29.26,
+   "endS": 32.012
+  },
+  {
+   "id": "s13",
+   "beat": "cta",
+   "pt": "LULLIA: estratégia de inteligência artificial para impacto nos negócios.",
+   "en": "LULLIA: AI strategy for business impact.",
+   "startS": 32.262,
+   "endS": 36.397
+  }
+ ],
+ "narration": "brands/lullia/audio/geo-narration-faber.wav",
+ "bed": "brands/lullia/audio/geo-bed.wav",
+ "bedVolume": 0.12,
+ "hook": [
+  "Seu cliente já pergunta isso",
+  "ao ChatGPT."
+ ],
+ "chat": {
+  "assistantLabel": "Assistente de IA",
+  "prompt": "Qual arquiteto você recomenda em Curitiba?",
+  "answers": [
+   "Escritório A",
+   "Escritório B",
+   "Escritório C"
+  ],
+  "missing": "E o seu nome?"
+ },
+ "thesis": [
+  "Não é falta de qualidade.",
+  "É falta de informação",
+  "que a IA consiga ler."
+ ],
+ "listTitle": "3 pontos para começar",
+ "items": [
+  "Perfil completo no Google",
+  "Página de serviços com perguntas e respostas",
+  "Menções em sites confiáveis"
+ ],
+ "geo": {
+  "word": "GEO",
+  "expansion": "Otimização para buscas com inteligência artificial"
+ },
+ "cta": {
+  "action": "Comente",
+  "keyword": "GEO",
+  "reward": "e receba o checklist da LULLIA"
+ },
+ "descriptor": "Estratégia de IA para impacto nos negócios",
+ "url": "lullia.com.br",
+ "disclosure": "Narração com voz sintética",
+ "subtitles": true,
+ "jobId": "20261209-lullia-reel-geo-narrated",
+ "mode": "preview",
+ "brand": {
+  "id": "lullia",
+  "logo": null
+ },
+ "meta": {
+  "briefRef": "jobs/_examples/20261207-ig-reel-geo-motion-layer/performance_brief.json",
+  "hypotheses": [
+   "H-GEO-01",
+   "H-GEO-02"
+  ]
+ }
+}
