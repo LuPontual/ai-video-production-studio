@@ -26,6 +26,8 @@ export const lulliaBrandMotionSchema = z.object({
   descriptor: z.string(),
   url: z.string(),
   audio: z.string().nullable(),
+  /** Total length; cue times scale proportionally from the 12 s reference timeline. */
+  durationS: z.number().min(8).max(30).default(12),
 });
 export type LulliaBrandMotionProps = z.infer<typeof lulliaBrandMotionSchema>;
 
@@ -39,6 +41,7 @@ export const defaultLulliaBrandMotionProps: LulliaBrandMotionProps = {
   descriptor: "Estratégia de IA e transformação de negócios",
   url: "lullia.com.br",
   audio: "brands/lullia/audio/test-c-sound.wav",
+  durationS: 12,
 };
 
 const C = LULLIA.colors;
@@ -77,12 +80,14 @@ export const LulliaBrandMotion: React.FC<LulliaBrandMotionProps> = (p) => {
   const stacked = width / height < 1.3;
   const pad = { top: a.safe.top * height, bottom: a.safe.bottom * height, left: Math.max(a.safe.left * width, short * 0.08), right: Math.max(a.safe.right * width, short * 0.08) };
   const display = short * (vertical ? 0.082 : stacked ? 0.078 : 0.088);
-  const [c0, c1, c2, c3] = BRAND_MOTION_TIMELINE.cues;
+  const k = (p.durationS ?? BRAND_MOTION_TIMELINE.durationS) / BRAND_MOTION_TIMELINE.durationS;
+  const [c0, c1, c2, c3] = BRAND_MOTION_TIMELINE.cues.map((c) => +(c * k).toFixed(3));
+  const total = p.durationS ?? BRAND_MOTION_TIMELINE.durationS;
 
   // Hairline that persists through the piece: grows on c0, contracts before the signature.
   const ruleW = interpolate(frame, [c0 * fps, (c0 + 1.4) * fps, (c3 - 0.6) * fps, c3 * fps], [0, short * 0.18, short * 0.18, 0], { ...clamp, easing: outExpo });
   // Very slow light drift on the background (3% luminance range) — keeps the frame alive without motion noise.
-  const drift = interpolate(frame, [0, BRAND_MOTION_TIMELINE.durationS * fps], [28, 40]);
+  const drift = interpolate(frame, [0, total * fps], [28, 40]);
 
   const textBlock: React.CSSProperties = { padding: `${pad.top}px ${pad.right}px ${pad.bottom}px ${pad.left}px`, justifyContent: "center" };
 
@@ -124,7 +129,7 @@ export const LulliaBrandMotion: React.FC<LulliaBrandMotionProps> = (p) => {
         </AbsoluteFill>
       </Window>
 
-      <Window fromS={c3} toS={BRAND_MOTION_TIMELINE.durationS + 1} outS={0.01}>
+      <Window fromS={c3} toS={total + 1} outS={0.01}>
         <AbsoluteFill style={{ alignItems: "center", justifyContent: "center", gap: short * 0.045, padding: `${pad.top}px ${pad.right}px ${pad.bottom}px ${pad.left}px` }}>
           {(() => {
             const r = interpolate(frame, [c3 * fps, (c3 + 1.2) * fps], [0, 1], { ...clamp, easing: outExpo });

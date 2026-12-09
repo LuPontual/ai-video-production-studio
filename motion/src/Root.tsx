@@ -45,7 +45,7 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={BRAND_MOTION_TIMELINE.durationS * FPS}
       schema={lulliaBrandMotionSchema}
       defaultProps={defaultLulliaBrandMotionProps}
-      calculateMetadata={({ props }) => ({ width: ASPECTS[props.aspect].width, height: ASPECTS[props.aspect].height })}
+      calculateMetadata={({ props }) => ({ width: ASPECTS[props.aspect].width, height: ASPECTS[props.aspect].height, durationInFrames: Math.round((props.durationS ?? BRAND_MOTION_TIMELINE.durationS) * FPS) })}
     />
     {/* Test B — existing generated pilot clip + end card, preset vertical_1080. */}
     <Composition
