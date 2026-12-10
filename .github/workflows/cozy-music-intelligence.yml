@@ -20,7 +20,7 @@ jobs:
       run:
         working-directory: brands/cozy-dreamy-night/music-intelligence
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7.0.1
         with:
           persist-credentials: false
       - name: Validate the research release
@@ -37,7 +37,7 @@ jobs:
           python3 enrich-youtube.py
       - name: Retain only public benchmark snapshots
         if: github.event_name != 'pull_request'
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7.0.2
         with:
           name: cozy-public-youtube-benchmarks
           path: brands/cozy-dreamy-night/music-intelligence/youtube-*.csv
