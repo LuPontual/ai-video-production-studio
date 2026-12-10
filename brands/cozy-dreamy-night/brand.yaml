@@ -29,3 +29,6 @@ platforms: ['youtube']
 default_presets: ['ambient_longform_1080', 'horizontal_2160']
 publishing:
   enabled: false        # publication always requires explicit approval
+
+music_market_intelligence: music-intelligence/README.md
+master_strategic_plan: MASTER-STRATEGIC-PLAN.md

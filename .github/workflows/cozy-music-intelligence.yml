@@ -1,0 +1,45 @@
+name: Cozy Dream Nights intelligence
+on:
+  pull_request:
+    paths:
+      - 'brands/cozy-dreamy-night/**'
+      - '.github/workflows/cozy-music-intelligence.yml'
+  workflow_dispatch:
+  schedule:
+    - cron: '17 13 * * 1'
+permissions:
+  contents: read
+concurrency:
+  group: cozy-music-intelligence-${{ github.ref }}
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    defaults:
+      run:
+        working-directory: brands/cozy-dreamy-night/music-intelligence
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - name: Validate the research release
+        run: python3 validate.py
+      - name: Refresh public benchmark statistics when a key is configured
+        if: github.event_name != 'pull_request'
+        env:
+          YOUTUBE_API_KEY: ${{ secrets.YOUTUBE_API_KEY }}
+        run: |
+          if [ -z "$YOUTUBE_API_KEY" ]; then
+            echo "::notice::YouTube Data API key absent; benchmark refresh skipped."
+            exit 0
+          fi
+          python3 enrich-youtube.py
+      - name: Retain only public benchmark snapshots
+        if: github.event_name != 'pull_request'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: cozy-public-youtube-benchmarks
+          path: brands/cozy-dreamy-night/music-intelligence/youtube-*.csv
+          if-no-files-found: ignore
+          retention-days: 14
