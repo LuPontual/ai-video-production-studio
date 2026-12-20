@@ -1,0 +1,26 @@
+name: Cozy Dream Nights intelligence (recovery candidate)
+# No automatic trigger or YouTube API call while recovery is pending.
+on:
+  workflow_dispatch:
+    inputs:
+      approved:
+        description: "Confirm GitHub Actions runtime is approved"
+        required: true
+        default: false
+        type: boolean
+permissions:
+  contents: read
+jobs:
+  verify:
+    if: inputs.approved == true
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    defaults:
+      run:
+        working-directory: brands/cozy-dreamy-night/music-intelligence
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
+      - run: python3 -m unittest -v test_recency.py
+      - run: python3 validate.py

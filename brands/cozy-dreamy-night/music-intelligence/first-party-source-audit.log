@@ -1,0 +1,20 @@
+analytics-metrics 200 155906 https://developers.google.com/youtube/analytics/metrics
+reporting 200 174798 https://developers.google.com/youtube/reporting/v1/reports/channel_reports
+analytics-dimensions 200 209509 https://developers.google.com/youtube/analytics/dimensions
+studio-trends 200 1655324 https://support.google.com/youtube/answer/11962757?hl=en
+analytics-reports 200 304266 https://developers.google.com/youtube/analytics/channel_reports
+ypp 200 1661024 https://support.google.com/youtube/answer/72851?hl=en
+data-search 200 173958 https://developers.google.com/youtube/data/reference/rest/v3/search/list
+ypp-expanded 200 1663596 https://support.google.com/youtube/answer/13429240?hl=en
+terms <urlopen error Tunnel connection failed: 403 Forbidden> https://www.youtube.com/t/terms
+shorts-monetization 200 1665905 https://support.google.com/youtube/answer/12504220?hl=en
+related-video 200 1654153 https://support.google.com/youtube/answer/14075157?hl=en
+inauthentic 200 1680079 https://support.google.com/youtube/answer/1311392?hl=en
+shorts-views 200 1663646 https://support.google.com/youtube/answer/10059070?hl=en
+content-id 200 1647866 https://support.google.com/youtube/answer/1311402?hl=en
+000 https://www.youtube.com/howyoutubeworks/product-features/search/
+000 https://www.youtube.com/howyoutubeworks/product-features/recommendations/
+200 https://support.google.com/youtube/answer/141805?hl=en
+200 https://support.google.com/youtube/answer/16089387?hl=en
+200 https://support.google.com/youtube/answer/9314415?hl=en
+200 https://docs.github.com/en/actions/reference/workflows-and-actions/events-that-trigger-workflows

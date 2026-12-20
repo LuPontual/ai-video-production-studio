@@ -1,0 +1,30 @@
+segment,eligible_unique_videos,exact_30d,relative_estimate_30d,exact_90d,relative_estimate_90d,coarse_relative_excluded,unknown_date
+All,2435,0,246,420,246,50,0
+category:Ambient sleep,131,0,8,26,8,2,0
+category:Blues,138,0,7,30,7,1,0
+category:Bossa nova,139,0,9,20,9,3,0
+category:Brazilian jazz,139,0,1,10,1,2,0
+category:Christmas jazz,137,0,62,30,62,8,0
+category:Christmas piano,127,0,30,42,30,4,0
+category:Classical sleep,148,0,4,26,4,2,0
+category:Cool jazz,191,0,14,25,14,2,0
+category:Jazz for sleep,86,0,3,25,3,0,0
+category:Jazz guitar,155,0,10,31,10,2,0
+category:Jazz piano,134,0,4,31,4,3,0
+category:Lo-fi jazz,159,0,10,21,10,2,0
+category:Localizado,248,0,26,28,26,8,0
+category:Lounge jazz,133,0,3,22,3,2,0
+category:Night jazz,143,0,16,30,16,0,0
+category:Noir jazz,184,0,15,36,15,5,0
+category:Sleep instrumental,147,0,7,10,7,1,0
+category:Sleep piano,130,0,8,31,8,1,0
+category:Smooth jazz,153,0,13,20,13,1,0
+category:Vintage Christmas,119,0,39,28,39,7,0
+category:Winter jazz,150,0,60,44,60,10,0
+market:BR,44,0,0,1,0,1,0
+market:CA,40,0,5,2,5,0,0
+market:DE,32,0,2,9,2,0,0
+market:FR,42,0,0,6,0,0,0
+market:GB,39,0,6,8,6,0,0
+market:JP,38,0,0,2,0,0,0
+market:US,33,0,15,8,15,7,0
