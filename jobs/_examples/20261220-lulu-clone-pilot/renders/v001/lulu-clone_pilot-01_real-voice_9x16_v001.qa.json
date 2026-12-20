@@ -1,0 +1,70 @@
+{
+  "file": "/home/user/ai-video-production-studio/jobs/_examples/20261220-lulu-clone-pilot/renders/v001/lulu-clone_pilot-01_real-voice_9x16_v001.mp4",
+  "preset": "vertical_1080",
+  "generated_at": "2026-12-20T17:19:50+00:00",
+  "result": "pass",
+  "blocking_failures": 0,
+  "warnings": 1,
+  "checks": [
+    {
+      "check": "video_codec",
+      "status": "pass",
+      "detail": "h264"
+    },
+    {
+      "check": "resolution",
+      "status": "pass",
+      "detail": "1080x1920 (expected 1080x1920)"
+    },
+    {
+      "check": "pixel_format",
+      "status": "pass",
+      "detail": "yuv420p"
+    },
+    {
+      "check": "frame_rate",
+      "status": "pass",
+      "detail": "30.000 fps"
+    },
+    {
+      "check": "duration",
+      "status": "pass",
+      "detail": "41.000s (expected 41.0s)"
+    },
+    {
+      "check": "faststart",
+      "status": "pass",
+      "detail": "set by renderer (+faststart)"
+    },
+    {
+      "check": "audio_codec",
+      "status": "pass",
+      "detail": "aac 48000 Hz 2ch"
+    },
+    {
+      "check": "av_duration_sync",
+      "status": "pass",
+      "detail": "video 41.000s / audio 41.000s"
+    },
+    {
+      "check": "integrated_loudness",
+      "status": "pass",
+      "detail": "-14.2 LUFS (target -14.0 ±1.0)"
+    },
+    {
+      "check": "true_peak",
+      "status": "pass",
+      "detail": "-1.3 dBTP (max -1.0)"
+    },
+    {
+      "check": "black_segments",
+      "status": "pass",
+      "detail": "none"
+    },
+    {
+      "check": "frozen_segments",
+      "status": "warn",
+      "detail": "5 hold(s) ≥ 2.0s at ['0.866667', '25.3667', '28.2667', '32.6', '38.1333']"
+    }
+  ]
+}

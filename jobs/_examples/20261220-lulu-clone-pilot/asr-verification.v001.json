@@ -1,0 +1,76 @@
+{
+ "model": "whisper-small int8 (sherpa-onnx)",
+ "segments": [
+  {
+   "id": "p1",
+   "startS": 0.408,
+   "endS": 5.924,
+   "asr": "Quando falamos de inteligência artificial, por exemplo, a primeira pergunta não deveria ser...",
+   "cer": 0.0
+  },
+  {
+   "id": "p2",
+   "startS": 6.168,
+   "endS": 8.356,
+   "asr": "qual ferramenta vamos utilizar.",
+   "cer": 0.0
+  },
+  {
+   "id": "p3",
+   "startS": 8.642,
+   "endS": 10.639,
+   "asr": "A pergunta deveria ser.",
+   "cer": 0.0
+  },
+  {
+   "id": "p4",
+   "startS": 10.93,
+   "endS": 13.477,
+   "asr": "Qual problema queremos resolver?",
+   "cer": 0.0
+  },
+  {
+   "id": "p5",
+   "startS": 14.335,
+   "endS": 20.273,
+   "asr": "Mas muitas empresas começam pela tecnologia e esquecem da estratégia.",
+   "cer": 0.0
+  },
+  {
+   "id": "p6",
+   "startS": 21.035,
+   "endS": 24.289,
+   "asr": "Eu acredito exatamente no caminho contrário.",
+   "cer": 0.0
+  },
+  {
+   "id": "p7",
+   "startS": 24.818,
+   "endS": 27.136,
+   "asr": "primeiro, entendemos o negócio.",
+   "cer": 0.0
+  },
+  {
+   "id": "p8",
+   "startS": 27.675,
+   "endS": 31.266,
+   "asr": "depois identificamos as oportunidades.",
+   "cer": 0.0
+  },
+  {
+   "id": "p9",
+   "startS": 31.875,
+   "endS": 35.206,
+   "asr": "E finalmente escolhemos as tecnologias.",
+   "cer": 0.0
+  },
+  {
+   "id": "p10",
+   "startS": 35.449,
+   "endS": 37.152,
+   "asr": "capazes de gerar impacto.",
+   "cer": 0.0
+  }
+ ],
+ "maxCER": 0.0
+}

@@ -1,0 +1,80 @@
+{
+  "rendered_at": "2026-12-20T17:19:47.308Z",
+  "composition": {
+    "id": "LuluCloneReel",
+    "width": 1080,
+    "height": 1920,
+    "fps": 30,
+    "durationInFrames": 1230
+  },
+  "settings": {
+    "codec": "h264",
+    "crf": 18,
+    "pixelFormat": "yuv420p",
+    "colorSpace": "bt709",
+    "x264Preset": "medium",
+    "imageFormat": "jpeg",
+    "jpegQuality": 92,
+    "concurrency": 4
+  },
+  "loudness_pass": {
+    "target_lufs": -14,
+    "measured_input": {
+      "I": "-18.87",
+      "TP": "-2.86",
+      "LRA": "2.90"
+    },
+    "ffmpeg_args": [
+      "-hide_banner",
+      "-y",
+      "-i",
+      "<in>",
+      "-map",
+      "0:v:0",
+      "-map",
+      "0:a:0",
+      "-c:v",
+      "copy",
+      "-af",
+      "loudnorm=I=-14:TP=-1.5:LRA=11:measured_I=-18.87:measured_TP=-2.86:measured_LRA=2.90:measured_thresh=-30.29:offset=0.76:linear=true,atrim=0:41",
+      "-shortest",
+      "-ar",
+      "48000",
+      "-c:a",
+      "aac",
+      "-b:a",
+      "192k",
+      "-movflags",
+      "+faststart",
+      "<out>"
+    ]
+  },
+  "tools": {
+    "node": "v22.23.5",
+    "remotion": "4.0.548",
+    "@remotion/renderer": "4.0.548",
+    "react": "19.3.1",
+    "browser": {
+      "source": "playwright-headless-shell",
+      "executable": "/opt/pw-browsers/chromium_headless_shell-1243/chrome-headless-shell-linux64/chrome-headless-shell",
+      "version": "Google Chrome for Testing 158.0.8127.88"
+    }
+  },
+  "inputs": {
+    "props": "jobs/_examples/20261220-lulu-clone-pilot/props.json",
+    "props_sha256": "35093856373fdf8e5c965af9555eb7b64e1c49d5db4328fdc13b171d3843fb3e",
+    "brief": null,
+    "hypotheses": []
+  },
+  "output": {
+    "path": "jobs/_examples/20261220-lulu-clone-pilot/renders/v001/lulu-clone_pilot-01_real-voice_9x16_v001.mp4",
+    "sha256": "77fa8bd8aebb157c40b0754ff69eeb23e2cd02e5c59e2c15d3ae9cd48a6800fc",
+    "bytes": 2731577
+  },
+  "render_seconds": 57.35,
+  "license": {
+    "product": "Remotion",
+    "tier": "Free License (individual / ≤3 people) — eligibility to be confirmed per producing entity",
+    "license_key": null
+  }
+}

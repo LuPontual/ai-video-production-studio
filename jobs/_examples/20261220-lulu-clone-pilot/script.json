@@ -1,0 +1,71 @@
+{
+ "source": "Drive: 'Voz Luciana Pontual.m4a' (2026-11-16, 5m45s, Luciana's own recording). Edit: 59.60-72.98 s + 0.55 s gap + 85.48-108.70 s; 0.25 s lead-in; 70 Hz high-pass.",
+ "silenceDb": -40,
+ "minGapS": 0.22,
+ "endCardS": 3.6,
+ "phrases": [
+  {
+   "id": "p1",
+   "pt": "Quando falamos de inteligência artificial, por exemplo, a primeira pergunta não deveria ser",
+   "sub": null
+  },
+  {
+   "id": "p2",
+   "pt": "qual ferramenta vamos utilizar.",
+   "sub": null
+  },
+  {
+   "id": "p3",
+   "pt": "A pergunta deveria ser:",
+   "sub": null
+  },
+  {
+   "id": "p4",
+   "pt": "qual problema queremos resolver?",
+   "sub": null
+  },
+  {
+   "id": "p5",
+   "pt": "Mas muitas empresas começam pela tecnologia e esquecem da estratégia.",
+   "sub": null
+  },
+  {
+   "id": "p6",
+   "pt": "Eu acredito exatamente no caminho contrário.",
+   "sub": null
+  },
+  {
+   "id": "p7",
+   "pt": "Primeiro, entendemos o negócio.",
+   "sub": null
+  },
+  {
+   "id": "p8",
+   "pt": "Depois, identificamos as oportunidades.",
+   "sub": null
+  },
+  {
+   "id": "p9",
+   "pt": "E, finalmente, escolhemos as tecnologias",
+   "sub": null
+  },
+  {
+   "id": "p10",
+   "pt": "capazes de gerar impacto.",
+   "sub": null
+  }
+ ],
+ "static": {
+  "voice": "brands/lullia/lulu-clone/lulu-voice-real-edit-v001.wav",
+  "bed": "brands/lullia/lulu-clone/lulu-bed-v001.wav",
+  "bedVolume": 0.12,
+  "photo": "brands/lullia/lulu-clone/palestra-crop-v001.jpg",
+  "photoCredit": "Registro real · formação LULLIA",
+  "speaker": "Luciana Pontual",
+  "role": "Founder & CEO, LULLIA",
+  "descriptor": "AI Strategy & Business Transformation",
+  "url": "lullia.com.br",
+  "disclosure": "Voz e imagem reais.",
+  "subtitles": true
+ }
+}

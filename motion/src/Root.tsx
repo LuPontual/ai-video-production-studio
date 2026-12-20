@@ -8,6 +8,8 @@ import { ASPECTS, BRAND_MOTION_TIMELINE, defaultLulliaBrandMotionProps, LulliaBr
 import { defaultPolloPilotCutProps, PolloPilotCut, polloPilotCutSchema } from "./compositions/PolloPilotCut/PolloPilotCut";
 import { GeoNarratedReel, geoNarratedReelSchema } from "./compositions/GeoNarratedReel/GeoNarratedReel";
 import geoDefaults from "./compositions/GeoNarratedReel/default-props.json";
+import { LuluCloneReel, luluCloneReelSchema } from "./compositions/LuluCloneReel/LuluCloneReel";
+import luluDefaults from "./compositions/LuluCloneReel/default-props.json";
 import { CozyNightLoop, cozyNightLoopSchema, defaultCozyNightLoopProps } from "./compositions/CozyNightLoop/CozyNightLoop";
 
 export const FPS = 30;
@@ -83,6 +85,18 @@ export const RemotionRoot: React.FC = () => (
       durationInFrames={Math.round(geoDefaults.durationS * FPS)}
       schema={geoNarratedReelSchema}
       defaultProps={geoDefaults as never}
+      calculateMetadata={({ props }) => ({ durationInFrames: Math.round(props.durationS * FPS) })}
+    />
+  {/* Lulu Clone pilot (LULLIA): real recorded voice + kinetic type, preset vertical_1080; duration from props. */}
+    <Composition
+      id="LuluCloneReel"
+      component={LuluCloneReel}
+      width={1080}
+      height={1920}
+      fps={FPS}
+      durationInFrames={Math.round(luluDefaults.durationS * FPS)}
+      schema={luluCloneReelSchema}
+      defaultProps={luluDefaults as never}
       calculateMetadata={({ props }) => ({ durationInFrames: Math.round(props.durationS * FPS) })}
     />
   </>
