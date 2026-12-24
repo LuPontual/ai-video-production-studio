@@ -65,4 +65,4 @@ C01 animatics v001/v002 (hooks A/B/C) · C02 CG film (direction rejected, kept a
 | Full-length proof | 3h33 synthetic master built and QA'd on 2 cores; numbers in `docs/audits/2026-12-24-ambient-engine-evidence.md` |
 | Cloud | Workflows in the private `lullia-studio` repo (same branch name): manual dispatch only, schedule commented out, never publishes |
 | Blocked by approvals | Merge to default branch (needed for `workflow_dispatch`), first cloud run, private store + YouTube OAuth connection, native 1080p NYC plate, music rights evidence |
-| Not found | NYC 3h33 master and Brasília long-form assets (searched Drive and both repos on 2026-12-24) |
+| Real assets | Not processed here; inventory kept in the private orchestrator repository |

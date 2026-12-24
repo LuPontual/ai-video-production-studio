@@ -181,6 +181,7 @@ class Uploader(unittest.TestCase):
             shutil.rmtree(root)
         finally:
             srv.shutdown()
+            srv.server_close()
 
     def test_body_is_always_private(self):
         b = youtube.request_body({"title": "x", "contains_synthetic_media": True})

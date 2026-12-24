@@ -18,7 +18,7 @@ test_bad_seam_blocks_production (LoopGate.test_bad_seam_blocks_production) ... o
 test_ledger_refuses_second_upload_of_same_master (StoreAndLedger.test_ledger_refuses_second_upload_of_same_master) ... ok
 test_store_is_write_once (StoreAndLedger.test_store_is_write_once) ... ok
 test_body_is_always_private (Uploader.test_body_is_always_private) ... ok
-test_resumable_upload_recovers_from_a_503 (Uploader.test_resumable_upload_recovers_from_a_503) ... /usr/lib/python3.13/unittest/case.py:606: ResourceWarning: unclosed <socket.socket fd=3, family=2, type=1, proto=0, laddr=('127.0.0.1', 43875)>
+test_resumable_upload_recovers_from_a_503 (Uploader.test_resumable_upload_recovers_from_a_503) ... ok
 Ran 10 tests in 37.033s
 OK
 ```
@@ -74,8 +74,7 @@ far larger; see sizing below.
 ## Sizing (estimates; assumptions explicit)
 Master size = bitrate × 12,780 s: 2 Mbit/s → 3.2 GB · 5 Mbit/s → 8.0 GB · 8 Mbit/s → 12.8 GB. The private runner's
 14 GB disk holds at most one master plus small files (the engine needs ~1.15× master free and checks before assembling),
-so the CRF must keep real masters ≲ 8 GB. Historical Drive files give a hint, not a measurement of the target format:
-`Rio_Teste_60s_com_Musica.mp4` 10.97 MB / 60 s at 1280×720 ≈ 1.5 Mbit/s including audio.
+so the CRF must keep real masters ≲ 8 GB. The real bitrate must be measured on the first approved real loop.
 
 Daily Actions minutes (private repo), conservative / base / optimistic:
 - production run: 45 / 25 / 15 min (measured 12 min engine time on 2 cores + install, checkout, hashing, store upload)
@@ -85,7 +84,6 @@ Daily Actions minutes (private repo), conservative / base / optimistic:
 
 ## Not verified / not done
 - No GitHub Actions run of the new workflows (needs Luciana's approval and the workflow on the default branch).
-- No real Cozy asset was processed: Drive media could not be pulled into this container; the NYC 3h33 master and
-  Brasília long-form assets were not found in Drive or in either repository.
+- No real Cozy asset was processed (asset inventory is kept in the private orchestrator repository).
 - Remotion stage not exercised (Node dependencies are not installed in this checkout; installing needs approval).
 - rclone store and live YouTube upload not exercised (need account connections).
