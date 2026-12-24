@@ -55,3 +55,14 @@ C01 animatics v001/v002 (hooks A/B/C) · C02 CG film (direction rejected, kept a
 | Interop | Skill for Codex + Claude Code, `GEMINI.md`, portable instructions for ChatGPT/Gemini apps |
 | Real Cozy asset validation | **Blocked**: Drive videos cannot be pulled into this container (allowlist); needs the file attached or a local run |
 | Paid generation | **Not run** (no approval requested yet) |
+
+## Ambient long-form engine — Cozy Dream Nights (2026-12-24, branch `claude/cozy-production-engine-2026-12-24`)
+
+| Area | State |
+|---|---|
+| Engine `studio/modules/ambient_video` | **Built + tested locally**: intake, brand checks, ingest, seam check, 3h33 stream-copy assembly, loudness/continuity QA, thumbnail + metadata, rights record, approval queue, write-once storage, gated private YouTube upload, checkpoints/retries/lock/duplicate ledger |
+| Tests | `python3 -m unittest -v tests.ambient_video.test_pipeline` — 10/10 pass (synthetic, non-musical fixtures) |
+| Full-length proof | 3h33 synthetic master built and QA'd on 2 cores; numbers in `docs/audits/2026-12-24-ambient-engine-evidence.md` |
+| Cloud | Workflows in the private `lullia-studio` repo (same branch name): manual dispatch only, schedule commented out, never publishes |
+| Blocked by approvals | Merge to default branch (needed for `workflow_dispatch`), first cloud run, private store + YouTube OAuth connection, native 1080p NYC plate, music rights evidence |
+| Not found | NYC 3h33 master and Brasília long-form assets (searched Drive and both repos on 2026-12-24) |

@@ -1,0 +1,63 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "longform-job.schema.json",
+  "title": "Ambient long-form job (studio/modules/ambient_video)",
+  "type": "object",
+  "required": ["schema_version", "job_id", "brand", "slot_date", "brief", "visual", "audio", "rights", "metadata"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "job_id": {"type": "string", "pattern": "^[a-z0-9][a-z0-9-]{2,80}$"},
+    "brand": {"enum": ["cozy-dreamy-night"]},
+    "module": {"const": "ambient_longform"},
+    "slot_date": {"type": "string", "description": "Daily slot (YYYY-MM-DD). One job per slot (duplicate prevention)."},
+    "brief": {
+      "type": "object", "required": ["scene", "music_direction", "language"],
+      "properties": {"scene": {"type": "string"}, "music_direction": {"type": "string"}, "language": {"type": "string"},
+                     "rain": {"type": "boolean"}, "rain_approved": {"type": "boolean"}, "notes": {"type": "string"}}
+    },
+    "target": {
+      "type": "object",
+      "properties": {"duration_s": {"type": "number", "minimum": 60, "maximum": 43200, "default": 12780},
+                     "width": {"type": "integer", "default": 1920}, "height": {"type": "integer", "default": 1080},
+                     "fps": {"type": "number", "default": 24}, "crf": {"type": "integer", "default": 20},
+                     "loudness_lufs": {"type": "number", "default": -16}, "loudness_tol_lu": {"type": "number", "default": 1},
+                     "true_peak_max_dbtp": {"type": "number", "default": -1}}
+    },
+    "visual": {
+      "type": "object", "required": ["mode", "source", "sha256", "rights_id"],
+      "properties": {"mode": {"enum": ["loop", "existing_master"]}, "source": {"type": "string"},
+                     "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "rights_id": {"type": "string"},
+                     "upscale_approved": {"type": "boolean"}, "fps_conform_approved": {"type": "boolean"},
+                     "remotion": {"type": ["object", "null"], "properties": {"composition": {"type": "string"}, "props": {"type": "object"}}}}
+    },
+    "audio": {
+      "type": "object",
+      "properties": {
+        "tracks": {"type": "array", "items": {"$ref": "#/$defs/asset"}},
+        "ambience": {"type": "array", "items": {"allOf": [{"$ref": "#/$defs/asset"}, {"properties": {"gain_db": {"type": "number"}}}]}},
+        "crossfade_s": {"type": "number", "default": 6}, "fade_in_s": {"type": "number", "default": 8},
+        "fade_out_s": {"type": "number", "default": 15}, "order_seed": {"type": "integer"}
+      }
+    },
+    "rights": {
+      "type": "array",
+      "items": {"type": "object", "required": ["id", "status"],
+                "properties": {"id": {"type": "string"}, "owner": {"type": ["string", "null"]}, "license": {"type": ["string", "null"]},
+                               "commercial_use": {"type": ["boolean", "null"]}, "evidence": {"type": ["string", "null"]},
+                               "verified_by": {"type": ["string", "null"]}, "verified_at": {"type": ["string", "null"]},
+                               "status": {"enum": ["verified", "pending", "rejected"]}}}
+    },
+    "metadata": {
+      "type": "object", "required": ["title", "contains_synthetic_media"],
+      "properties": {"title": {"type": "string", "maxLength": 100}, "description": {"type": "string"},
+                     "tags": {"type": "array", "items": {"type": "string"}}, "category_id": {"type": "string"},
+                     "default_language": {"type": "string"}, "made_for_kids": {"type": "boolean"},
+                     "contains_synthetic_media": {"type": "boolean"}, "thumbnail_time_s": {"type": "number"}}
+    },
+    "publish": {"type": "object", "properties": {"privacy_status": {"const": "private"}}}
+  },
+  "$defs": {
+    "asset": {"type": "object", "required": ["path", "sha256", "rights_id"],
+              "properties": {"path": {"type": "string"}, "sha256": {"type": "string", "pattern": "^[0-9a-f]{64}$"}, "rights_id": {"type": "string"}}}
+  }
+}
